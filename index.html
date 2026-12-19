@@ -785,16 +785,7 @@ function waitLogin(){
       if(!u){if(L.dataset.st!=='mfa')show('start');return}
       const tr=await u.getIdTokenResult();
       if(tr.signInProvider!=='google.com'){await F.signOut(A);say('Log in met je Google-account.');show('start');return}
-      if(tr.signInSecondFactor){L.classList.remove('on');if(!done){done=true;res(u)}return}
-      if(F.multiFactor(u).enrolledFactors.length){await F.signOut(A);say('Log opnieuw in met Google en je code.');show('start');return}
-      say('Ingelogd als '+u.email+'.');show('enroll');
-      try{
-        const ses=await F.multiFactor(u).getSession();
-        secret=await F.TotpMultiFactorGenerator.generateSecret(ses);
-        const url=secret.generateQrCodeUrl(u.email,"Lo's logboek");
-        const q=F.qrcode(0,'M');q.addData(url);q.make();$('lQr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});
-        $('lOtp').href=url;$('lKey').textContent=secret.secretKey;
-      }catch(e){err(e)}
+      L.classList.remove('on');if(!done){done=true;res(u)}
     }
     const signErr=e=>{if(e&&e.code==='auth/multi-factor-auth-required'){resolver=F.getMultiFactorResolver(A,e);$('lCode').value='';say('Bijna klaar.');show('mfa');setTimeout(()=>$('lCode').focus(),50)}else err(e)};
     F.onAuthStateChanged(A,u=>{check(u).catch(err)});
