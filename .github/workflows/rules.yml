@@ -1,6 +1,10 @@
 name: Database-regels
 on:
   workflow_dispatch:
+    inputs:
+      maak_db:
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [firestore.rules]
@@ -15,6 +19,7 @@ jobs:
       - run: npm install --no-save google-auth-library@9 firebase-admin@12
       - run: node scripts/rules-deploy.mjs
         env:
+          MAAK_DB: ${{ inputs.maak_db }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - run: node scripts/telling.mjs
         env:

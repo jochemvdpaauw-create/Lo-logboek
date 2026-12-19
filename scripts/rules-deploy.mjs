@@ -8,6 +8,10 @@ const R = 'https://firebaserules.googleapis.com/v1/';
 const show = e => JSON.stringify(e.response?.data?.error?.message || e.message);
 try { const r = (await c.request({ url: R + `projects/${p}/releases` })).data; console.log('Releases:', (r.releases || []).map(x => x.name).join(', ') || 'geen'); } catch (e) { console.log('Releases lezen mislukt', show(e)); }
 try { const d = (await c.request({ url: `https://firestore.googleapis.com/v1/projects/${p}/databases` })).data; console.log('Databases:', (d.databases || []).map(x => x.name.split('/').pop()).join(', ')); } catch (e) { console.log('Databases lezen mislukt', show(e)); }
+if (process.env.MAAK_DB === 'true') {
+  try { const d = (await c.request({ url: `https://firestore.googleapis.com/v1/projects/${p}/databases?databaseId=(default)`, method: 'POST', data: { locationId: 'europe-west1', type: 'FIRESTORE_NATIVE' } })).data; console.log('Database aanmaken:', d.name || 'gestart'); await new Promise(r => setTimeout(r, 60000)); }
+  catch (e) { console.log('Database aanmaken mislukt', e.response?.status, show(e)); }
+}
 const content = readFileSync('firestore.rules', 'utf8');
 const rs = (await c.request({ url: R + `projects/${p}/rulesets`, method: 'POST', data: { source: { files: [{ name: 'firestore.rules', content }] } } })).data;
 console.log('Ruleset', rs.name);
