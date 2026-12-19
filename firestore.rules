@@ -1,0 +1,15 @@
+rules_version = '2';
+// Alleen de twee ouders (e-mailadressen als SHA-256-hash), ingelogd via Google.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOuder() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && hashing.sha256(request.auth.token.email).toBase64() in ['qK1NIGny2Fa0rsOU36MzdR9qd1vZK6fFqDEulBFkDNs=', 'NOCtDV+fxqz7K4ffWOEc3vAMQmWIGTA/HP6rt4VnYFw='];
+    }
+    match /{document=**} {
+      allow read, write: if isOuder();
+    }
+  }
+}
