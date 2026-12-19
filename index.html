@@ -217,6 +217,10 @@ dialog h3{margin:0 0 10px;font-size:22px;font-weight:900}
   </div>
   <button class="btn alt" type="button" id="saveSet">Gegevens opslaan</button>
   <p class="note">Alles wat jullie hier invullen wordt gedeeld tussen jullie telefoons.</p>
+  <h2>Meldingen</h2>
+  <p class="note">Krijg om ongeveer 19:30 een melding als de vitamines van vandaag nog niet zijn afgevinkt. Zet dit op elke telefoon apart aan. Op de iPhone werkt het alleen vanuit de app op je beginscherm.</p>
+  <div class="acts"><button class="btn alt" type="button" id="pushBtn">Meldingen aanzetten</button></div>
+  <p class="note" id="pushMsg"></p>
   <h2>Back-up</h2>
   <div class="acts"><button class="btn alt" type="button" id="expBtn">Back-up downloaden</button><label class="btn alt" style="display:inline-flex;align-items:center">Back-up terugzetten<input type="file" id="impFile" accept=".json,application/json" hidden></label></div>
   <p class="note" id="impMsg"></p>
@@ -236,6 +240,7 @@ dialog h3{margin:0 0 10px;font-size:22px;font-weight:900}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
@@ -791,6 +796,24 @@ function makeDict(){
       set('starting');rec.start()}catch(e){set('idle');rej({code:'unavailable'})}})},
     stop(){return new Promise(r=>{if(!rec||st==='idle')return r();stopRes=r;rec.stop()})}};
 }
+async function pushOn(){
+  const m=$('pushMsg');
+  if(!('Notification' in window)||!('serviceWorker' in navigator)||!firebase.messaging||!firebase.messaging.isSupported()){m.textContent=/iPhone|iPad/.test(navigator.userAgent)?'Open de app vanaf je beginscherm (niet in Safari) en probeer het opnieuw. Je iPhone moet iOS 16.4 of nieuwer hebben.':'Deze browser ondersteunt geen meldingen.';return}
+  const vk=(window.FIREBASE_CONFIG||{}).vapidKey;if(!vk){m.textContent='Meldingen zijn nog niet ingesteld.';return}
+  m.textContent='Bezig…';
+  try{
+    const p=await Notification.requestPermission();
+    if(p!=='granted'){m.textContent='Je hebt meldingen niet toegestaan. Zet ze aan in de instellingen van je telefoon.';return}
+    const reg=await navigator.serviceWorker.ready;
+    const tok=await firebase.messaging().getToken({vapidKey:vk,serviceWorkerRegistration:reg});
+    if(!tok)throw new Error('geen token');
+    await db.collection('pushTokens').doc(tok.replace(/[^\w-]/g,'_').slice(0,700)).set({token:tok,uid:me,ua:navigator.userAgent.slice(0,200),t:Date.now()});
+    localStorage.setItem('loPush','1');
+    m.textContent='Meldingen staan aan op dit apparaat.';$('pushBtn').textContent='Meldingen vernieuwen';
+  }catch(x){m.textContent='Dat lukte niet ('+((x&&(x.code||x.message))||'onbekend')+').'}
+}
+$('pushBtn').addEventListener('click',pushOn);
+if(localStorage.getItem('loPush')==='1'){$('pushBtn').textContent='Meldingen vernieuwen';$('pushMsg').textContent='Meldingen staan aan op dit apparaat.'}
 $('logout').addEventListener('click',async()=>{await firebase.auth().signOut();location.reload()});
 $('expBtn').addEventListener('click',async()=>{
   if(!db)return;const out={};
