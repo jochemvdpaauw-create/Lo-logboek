@@ -4,12 +4,17 @@ import { readFileSync } from 'fs';
 const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
 const p = sa.project_id;
 const c = await new GoogleAuth({ credentials: sa, scopes: ['https://www.googleapis.com/auth/cloud-platform'] }).getClient();
-const base = `https://firebaserules.googleapis.com/v1/projects/${p}`;
+const R = 'https://firebaserules.googleapis.com/v1/';
+const show = e => JSON.stringify(e.response?.data?.error?.message || e.message);
+try { const r = (await c.request({ url: R + `projects/${p}/releases` })).data; console.log('Releases:', (r.releases || []).map(x => x.name).join(', ') || 'geen'); } catch (e) { console.log('Releases lezen mislukt', show(e)); }
+try { const d = (await c.request({ url: `https://firestore.googleapis.com/v1/projects/${p}/databases` })).data; console.log('Databases:', (d.databases || []).map(x => x.name.split('/').pop()).join(', ')); } catch (e) { console.log('Databases lezen mislukt', show(e)); }
 const content = readFileSync('firestore.rules', 'utf8');
-let rs;
-try { rs = (await c.request({ url: base + '/rulesets', method: 'POST', data: { source: { files: [{ name: 'firestore.rules', content }] } } })).data; }
-catch (e) { console.error('Ruleset fout:', JSON.stringify(e.response?.data)); process.exit(1); }
+const rs = (await c.request({ url: R + `projects/${p}/rulesets`, method: 'POST', data: { source: { files: [{ name: 'firestore.rules', content }] } } })).data;
 console.log('Ruleset', rs.name);
 const name = `projects/${p}/releases/cloud.firestore`;
-try { await c.request({ url: `https://firebaserules.googleapis.com/v1/${name}`, method: 'PATCH', data: { release: { name, rulesetName: rs.name } } }); console.log('Release bijgewerkt'); }
-catch (e) { console.log('PATCH mislukt', e.response?.status, '- probeer aanmaken'); await c.request({ url: base + '/releases', method: 'POST', data: { name, rulesetName: rs.name } }); console.log('Release aangemaakt'); }
+try { await c.request({ url: R + name, method: 'PATCH', data: { release: { name, rulesetName: rs.name } } }); console.log('Release bijgewerkt'); }
+catch (e) {
+  console.log('PATCH mislukt', e.response?.status, show(e));
+  try { await c.request({ url: R + `projects/${p}/releases`, method: 'POST', data: { name, rulesetName: rs.name } }); console.log('Release aangemaakt'); }
+  catch (x) { console.log('POST mislukt', x.response?.status, show(x)); process.exit(1); }
+}
