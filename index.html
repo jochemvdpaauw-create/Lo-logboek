@@ -116,7 +116,7 @@ tbody tr{cursor:pointer}
 #login{position:fixed;inset:0;z-index:20;background:var(--grad);color:#fff;display:none;align-items:center;justify-content:center;padding:24px}
 #login.on{display:flex}#login form{width:100%;max-width:360px;background:var(--bg);color:var(--ink);border-radius:22px;padding:22px}
 #login h2{margin:0 0 6px}#login input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px;margin:6px 0}
-#login .btn{width:100%;margin-top:10px}#lErr{color:#c0392b;font-weight:700;min-height:1.4em;margin:8px 0 0}
+#login .btn{width:100%;margin-top:10px}#login .ls{display:none}#login[data-st=start] .ls-start,#login[data-st=mfa] .ls-mfa,#login[data-st=enroll] .ls-enroll{display:block}#lQr{display:flex;justify-content:center;margin:8px 0}#lQr svg{width:180px;height:180px;background:#fff;border-radius:8px}#lErr{color:#c0392b;font-weight:700;min-height:1.4em;margin:8px 0 0}
 #banner{display:none;background:var(--pinks);padding:10px 16px;text-align:center;font-weight:700;font-size:14px}
 #banner.on{display:block}
 dialog{border:0;border-radius:22px 22px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--bg);color:var(--ink);max-height:92vh}
@@ -145,12 +145,19 @@ dialog h3{margin:0 0 10px;font-size:22px;font-weight:900}
 </head>
 <body>
 <div id="banner"></div>
-<div id="login"><form id="lForm"><h2>Lo's logboek</h2><p class="note" id="lMsg">Log in met je e-mailadres.</p>
-<input type="email" id="lEmail" autocomplete="username" placeholder="E-mailadres" required>
-<input type="password" id="lPass" autocomplete="current-password" placeholder="Wachtwoord (min. 6 tekens)" required minlength="6">
-<button class="btn" type="submit" id="lIn">Inloggen</button>
-<button class="btn alt" type="button" id="lNew">Account aanmaken</button>
-<button class="btn alt" type="button" id="lReset">Wachtwoord vergeten</button>
+<div id="login" data-st="start"><form id="lForm"><h2>Lo's logboek</h2>
+<p class="note" id="lMsg">Log in met je Google-account.</p>
+<div class="ls ls-start"><button class="btn" type="button" id="lGoogle">Inloggen met Google</button></div>
+<div class="ls ls-mfa"><p class="note">Vul de 6-cijferige code in uit je authenticator-app.</p>
+<input type="text" id="lCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="123456">
+<button class="btn" type="submit" id="lCodeBtn">Bevestigen</button></div>
+<div class="ls ls-enroll"><p class="note"><b>Eenmalig: koppel een authenticator-app</b> (bijv. Google Authenticator of Microsoft Authenticator). Op je telefoon: tik op de knop hieronder. Op een computer: scan de QR-code met je telefoon.</p>
+<div id="lQr"></div>
+<a class="btn alt" id="lOtp" href="#" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Open in authenticator-app</a>
+<p class="note">Of voer deze sleutel handmatig in: <code id="lKey" style="user-select:all;word-break:break-all"></code></p>
+<input type="text" id="lCode2" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="Code uit de app">
+<button class="btn" type="submit" id="lEnrollBtn">Koppelen</button></div>
+<button class="btn alt ls ls-mfa ls-enroll" type="button" id="lOut">Ander account / opnieuw beginnen</button>
 <p id="lErr" role="alert"></p></form></div>
 <header><div class="in">
   <div class="brand"><svg class="logo" role="img" aria-label="Logo: LO met zwaantje" xmlns="http://www.w3.org/2000/svg" viewBox="53 10 210 210"><defs><linearGradient id="lolg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7b3594"/><stop offset=".55" stop-color="#44628f"/><stop offset="1" stop-color="#20a197"/></linearGradient>
@@ -237,10 +244,7 @@ dialog h3{margin:0 0 10px;font-size:22px;font-weight:900}
 <dialog id="dlg"><form id="dForm" method="dialog"></form></dialog>
 <div id="toast"><span id="tMsg"></span><button type="button" id="tUndo">Ongedaan maken</button></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="firebase-bundle.js"></script>
 <script src="firebase-config.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>
@@ -768,19 +772,53 @@ async function resolveNames(){
   try{const ps=await user.profiles(ids);let ch=false;for(const i of ids){const n=(ps?.[i]?.name||'').split(' ')[0];names[i]=n;if(n)ch=true}if(ch)renderAll()}catch(e){}
 }
 function waitLogin(){
-  const auth=firebase.auth();
+  const A=firebase.auth()._delegate,F=window.fbm,L=$('login');
+  const show=st=>{L.dataset.st=st;L.classList.add('on')};
+  const say=t=>{$('lMsg').textContent=t};
+  const M={'auth/popup-closed-by-user':'Inloggen afgebroken.','auth/cancelled-popup-request':'Inloggen afgebroken.','auth/invalid-verification-code':'Die code klopt niet. Probeer de nieuwste code.','auth/missing-code':'Vul de 6 cijfers in.','auth/network-request-failed':'Geen internetverbinding.','auth/unauthorized-domain':'Dit webadres is nog niet toegestaan in Firebase.','auth/operation-not-allowed':'Inloggen met Google of MFA staat nog niet aan in Firebase.','auth/unsupported-first-factor':'Gebruik Inloggen met Google.','auth/requires-recent-login':'Log opnieuw in en probeer het nog eens.','auth/totp-challenge-timeout':'Dat duurde te lang. Begin opnieuw.'};
+  const err=e=>{const c=(e&&e.code)||'';$('lErr').textContent=M[c]||('Dat lukte niet'+(c?' ('+c+')':'')+'.')};
+  let resolver=null,secret=null,cur=null,busy=false;
   return new Promise(res=>{
     let done=false;
-    auth.onAuthStateChanged(async u=>{
-      if(u&&!u.emailVerified){try{await u.reload()}catch(e){}u=auth.currentUser}
-      if(u&&u.emailVerified){$('login').classList.remove('on');if(!done){done=true;res(u)}return}
-      $('login').classList.add('on');
-      if(u&&!u.emailVerified){$('lMsg').textContent='We hebben een bevestigingsmail gestuurd naar '+u.email+'. Klik op de link in die mail en log daarna hier opnieuw in.'}
+    async function check(u){
+      cur=u;$('lErr').textContent='';
+      if(!u){if(L.dataset.st!=='mfa')show('start');return}
+      const tr=await u.getIdTokenResult();
+      if(tr.signInProvider!=='google.com'){await F.signOut(A);say('Log in met je Google-account.');show('start');return}
+      if(tr.signInSecondFactor){L.classList.remove('on');if(!done){done=true;res(u)}return}
+      if(F.multiFactor(u).enrolledFactors.length){await F.signOut(A);say('Log opnieuw in met Google en je code.');show('start');return}
+      say('Ingelogd als '+u.email+'.');show('enroll');
+      try{
+        const ses=await F.multiFactor(u).getSession();
+        secret=await F.TotpMultiFactorGenerator.generateSecret(ses);
+        const url=secret.generateQrCodeUrl(u.email,"Lo's logboek");
+        const q=F.qrcode(0,'M');q.addData(url);q.make();$('lQr').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});
+        $('lOtp').href=url;$('lKey').textContent=secret.secretKey;
+      }catch(e){err(e)}
+    }
+    const signErr=e=>{if(e&&e.code==='auth/multi-factor-auth-required'){resolver=F.getMultiFactorResolver(A,e);$('lCode').value='';say('Bijna klaar.');show('mfa');setTimeout(()=>$('lCode').focus(),50)}else err(e)};
+    F.onAuthStateChanged(A,u=>{check(u).catch(err)});
+    F.getRedirectResult(A).catch(signErr);
+    $('lGoogle').addEventListener('click',async()=>{
+      $('lErr').textContent='';const p=new F.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+      try{await F.signInWithPopup(A,p)}catch(e){
+        if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)){try{await F.signInWithRedirect(A,p)}catch(x){signErr(x)}}else signErr(e)}
     });
-    const err=e=>{$('lErr').textContent={'auth/invalid-credential':'E-mailadres of wachtwoord klopt niet.','auth/wrong-password':'Wachtwoord klopt niet.','auth/user-not-found':'Dit account bestaat nog niet. Kies Account aanmaken.','auth/email-already-in-use':'Dit e-mailadres heeft al een account. Log in.','auth/weak-password':'Kies een wachtwoord van minstens 6 tekens.','auth/invalid-email':'Dit e-mailadres klopt niet.','auth/configuration-not-found':'Inloggen is nog niet aangezet in Firebase (Authentication → E-mailadres/wachtwoord).','auth/operation-not-allowed':'Inloggen met e-mail en wachtwoord staat uit in Firebase.','auth/network-request-failed':'Geen internetverbinding.'}[e?.code]||('Dat lukte niet ('+(e?.code||'onbekend')+'). Probeer het opnieuw.')};
-    $('lForm').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';try{const c=await auth.signInWithEmailAndPassword($('lEmail').value.trim(),$('lPass').value);await c.user.reload();if(!auth.currentUser.emailVerified){await auth.currentUser.sendEmailVerification().catch(()=>{});$('lMsg').textContent='Bevestig eerst je e-mailadres via de link in je mail, en log dan opnieuw in.';await auth.signOut()}else location.reload()}catch(x){err(x)}});
-    $('lNew').addEventListener('click',async()=>{$('lErr').textContent='';try{const c=await auth.createUserWithEmailAndPassword($('lEmail').value.trim(),$('lPass').value);await c.user.sendEmailVerification();$('lMsg').textContent='Account gemaakt. Klik op de link in de mail die we stuurden, en log dan hier in.';await auth.signOut()}catch(x){err(x)}});
-    $('lReset').addEventListener('click',async()=>{const m=$('lEmail').value.trim();if(!m){$('lErr').textContent='Vul eerst je e-mailadres in.';return}try{await auth.sendPasswordResetEmail(m);$('lMsg').textContent='We hebben een mail gestuurd om je wachtwoord opnieuw in te stellen.'}catch(x){err(x)}});
+    $('lForm').addEventListener('submit',async e=>{
+      e.preventDefault();if(busy)return;busy=true;$('lErr').textContent='';
+      try{
+        if(L.dataset.st==='mfa'&&resolver){
+          const code=$('lCode').value.replace(/\D/g,'');if(code.length!==6)throw{code:'auth/missing-code'};
+          const h=resolver.hints.find(h=>h.factorId==='totp')||resolver.hints[0];
+          await resolver.resolveSignIn(F.TotpMultiFactorGenerator.assertionForSignIn(h.uid,code));resolver=null;
+        }else if(L.dataset.st==='enroll'&&secret&&cur){
+          const code=$('lCode2').value.replace(/\D/g,'');if(code.length!==6)throw{code:'auth/missing-code'};
+          await F.multiFactor(cur).enroll(F.TotpMultiFactorGenerator.assertionForEnrollment(secret,code),'Authenticator');
+          secret=null;$('lCode2').value='';await F.signOut(A);say('Gekoppeld! Log nu nog één keer in met Google en je code.');show('start');
+        }
+      }catch(x){err(x)}finally{busy=false}
+    });
+    $('lOut').addEventListener('click',async()=>{resolver=null;secret=null;await F.signOut(A);say('Log in met je Google-account.');show('start')});
   });
 }
 function makeDict(){
@@ -814,7 +852,7 @@ async function pushOn(){
 }
 $('pushBtn').addEventListener('click',pushOn);
 if(localStorage.getItem('loPush')==='1'){$('pushBtn').textContent='Meldingen vernieuwen';$('pushMsg').textContent='Meldingen staan aan op dit apparaat.'}
-$('logout').addEventListener('click',async()=>{await firebase.auth().signOut();location.reload()});
+$('logout').addEventListener('click',async()=>{await fbm.signOut(firebase.auth()._delegate);location.reload()});
 $('expBtn').addEventListener('click',async()=>{
   if(!db)return;const out={};
   for(const c of['instellingen','metingen','afspraken','import'])out[c]=(await db.collection(c).get()).docs.map(d=>({id:d.id,...d.data()}));
