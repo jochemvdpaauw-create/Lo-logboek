@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#44628f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Lo's logboek</title>
+<meta name="claude:search" content="Een gedeeld babylogboek voor twee ouders: voedingen (borst, fles, kolven), luiers, vitamines, badjes en metingen bij het consultatiebureau bijhouden vanaf de telefoon. Grote knoppen om snel iets vast te leggen, een tijdlijn per dag, weekoverzicht en een groeigrafiek. Lijkt op baby-tracker apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4f9,#1b1729);--ink:light-dark(#2e2140,#f1ecf7);--mut:light-dark(#6f6480,#b3a8c4);
+--peach:light-dark(#20a197,#2fb8ad);--peachs:light-dark(#dcefee,#16383a);
+--pink:light-dark(#8e5bb0,#b38ad0);--pinks:light-dark(#ece3f2,#2f2440);
+--plum:light-dark(#6d4592,#cdb6e6);--line:light-dark(#e2d9e9,#3a3150);--card:light-dark(#ffffff,#262038);
+--blue:light-dark(#5bb8c9,#9ad8e0);--yel:light-dark(#c9a24a,#d9b65b);--brown:light-dark(#a0703f,#c9955f);--teal:light-dark(#44628f,#7c9cc8);
+--grad:linear-gradient(135deg,#7b3594 0%,#44628f 52%,#20a197 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+header{background:var(--grad);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 22px}
+header .in,main{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:84px;height:84px;flex:none;border-radius:20px;box-shadow:0 0 0 2px rgba(154,216,224,.6)}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:900}
+.age{margin:6px 0 0;font-weight:700}
+.since{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.since div{background:rgba(255,255,255,.16);border:1px solid rgba(154,216,224,.55);border-radius:14px;padding:8px 12px;flex:1 1 140px}
+.since b{display:block;font-size:20px;line-height:1.1}
+.since span{font-size:13px}
+main{padding:0 16px}
+h2{font-size:22px;margin:26px 0 10px;font-weight:900}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-12px}
+.quick button{border:0;border-radius:18px;padding:14px 6px 12px;background:var(--card);box-shadow:0 2px 0 var(--line);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px}
+.quick button.sp{background:var(--plum);color:var(--bg)}
+.vtxt{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:17px}
+.mic{border:0;border-radius:50%;width:64px;height:64px;background:var(--pink);color:#fff;display:grid;place-items:center;margin:8px auto}
+.mic.on{background:#c0392b;color:#fff}
+.mic svg{width:30px;height:30px}
+.prop{list-style:none;padding:0;margin:8px 0}.prop li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prop input{width:22px;height:22px;flex:none}
+.quick svg{width:30px;height:30px}
+.vits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.vit{border:2px dashed var(--pink);border-radius:16px;padding:10px 12px;background:transparent;text-align:left;min-height:56px}
+.vit.on{border-style:solid;background:var(--pinks)}
+.goal{margin-top:12px;background:var(--peachs);border-radius:18px;padding:14px 16px}
+.goal h3{margin:0;font-size:18px;font-weight:900;line-height:1.25}.goal p{margin:4px 0 0;font-size:14px}
+.gbar{position:relative;height:16px;background:var(--bg);border-radius:8px;margin:10px 0 4px;overflow:hidden}
+.gbar i{position:absolute;inset:0 auto 0 0;background:var(--peach);border-radius:8px}
+.gbar b{position:absolute;top:0;bottom:0;width:3px;background:var(--plum)}
+.bars .tr{position:relative}.bars .mk{position:absolute;top:0;bottom:0;width:2px;background:var(--plum)}
+.vit b{display:block}.vit span{font-size:13px;color:var(--mut)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sum div{background:var(--card);border-radius:14px;padding:10px;text-align:center}
+.sum b{display:block;font-size:24px;line-height:1.1}
+.sum span{font-size:13px;color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.tl .tm{font-weight:800;width:3.2em;flex:none}
+.tl .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.tl .tx{flex:1}.tl .tx small{display:block;color:var(--mut);font-size:13px}
+.empty{color:var(--mut);padding:10px 0}
+.daynav{display:flex;align-items:center;gap:8px}
+.tday{margin:26px 0 10px}.tday h2{flex:1;text-align:center;margin:0}
+.daynav button:disabled{opacity:.3}
+.calnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}.calnav b{flex:1;text-align:center;font-size:18px}
+.calnav button{border:0;background:var(--card);border-radius:12px;width:44px;height:44px;font-size:20px;font-weight:900}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wd{text-align:center;font-size:12px;color:var(--mut);font-weight:800}
+.cal button{border:0;border-radius:10px;background:var(--card);min-height:54px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}
+.cal button b{font-size:15px}.cal button small{font-size:11px;color:var(--mut);line-height:1.2}
+.cal button.has{background:var(--peachs)}.cal button.sel{outline:3px solid var(--plum)}.cal button.td b{color:var(--pink)}
+.cal button:disabled{background:none;opacity:.35}
+.daynav button{border:0;background:var(--card);border-radius:12px;width:44px;height:44px;font-size:20px;font-weight:900}
+.daynav input{flex:1;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg)}
+.bars .row{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.6em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.bars .tr{background:var(--card);border-radius:8px;height:18px;overflow:hidden}
+.bars .f{height:100%;border-radius:8px}
+.bars .v{text-align:right;font-weight:800}
+.leg{font-size:13px;color:var(--mut);margin:14px 0 4px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;max-width:190px;border:0;background:none;padding:10px 4px 12px;font-weight:800;color:var(--mut);min-height:60px}
+nav button.on{color:var(--plum)}
+nav button.on::before{content:"";display:block;margin:0 auto 4px;width:28px;height:4px;border-radius:2px;background:var(--pink)}
+.view{display:none}.view.on{display:block}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--plum);color:var(--bg);min-height:48px}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.del{background:none;color:#c0392b;padding-inline:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--peachs);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:22px;line-height:1.15}
+.stats span{font-size:13px}
+#chart{width:100%;height:260px;display:block;margin-top:8px}
+.cb{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.cb h3{margin:0;font-size:17px}.cb p{margin:4px 0 0;white-space:pre-wrap}
+.cb .m{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+tbody tr{cursor:pointer}
+.set label{display:block;margin:10px 0}
+.note{font-size:13px;color:var(--mut)}
+#vitAlert{display:none;margin:14px 0 0;background:#c0392b;color:#fff;border-radius:18px;padding:14px 16px;font-weight:800}
+#vitAlert.on{display:block}#vitAlert p{margin:0 0 10px;font-size:18px;line-height:1.3}
+#vitAlert button{border:0;border-radius:12px;background:#fff;color:#c0392b;font-weight:900;padding:10px 14px;min-height:44px;margin:0 8px 0 0}
+#login{position:fixed;inset:0;z-index:20;background:var(--grad);color:#fff;display:none;align-items:center;justify-content:center;padding:24px}
+#login.on{display:flex}#login form{width:100%;max-width:360px;background:var(--bg);color:var(--ink);border-radius:22px;padding:22px}
+#login h2{margin:0 0 6px}#login input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px;margin:6px 0}
+#login .btn{width:100%;margin-top:10px}#lErr{color:#c0392b;font-weight:700;min-height:1.4em;margin:8px 0 0}
+#banner{display:none;background:var(--pinks);padding:10px 16px;text-align:center;font-weight:700;font-size:14px}
+#banner.on{display:block}
+dialog{border:0;border-radius:22px 22px 0 0;padding:0;width:100%;max-width:560px;margin:auto auto 0;background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(30,10,30,.45)}
+dialog form{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+dialog h3{margin:0 0 10px;font-size:22px;font-weight:900}
+.f{margin:12px 0}
+.f>span{display:block;font-weight:800;font-size:14px;margin-bottom:5px}
+.f input[type=number],.f input[type=time],.f input[type=date],.f input[type=text],.f textarea,.set input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.f textarea{height:80px;padding:10px 12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{flex:1 1 auto}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:11px 10px;border-radius:12px;background:var(--card);font-weight:800;border:2px solid transparent}
+.seg input:checked+span{border-color:var(--plum);background:var(--pinks)}
+.seg input:focus-visible+span{outline:3px solid var(--plum)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.acts{display:flex;gap:10px;margin-top:16px;align-items:center}
+.acts .btn:first-child{flex:1}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--plum);color:var(--bg);padding:10px 14px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:9;font-weight:700;max-width:92vw}
+#toast.on{display:flex}
+#toast button{border:0;background:none;color:var(--bg);text-decoration:underline;font-weight:900;min-height:36px}
+.who{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:no-preference){.quick button:active{transform:scale(.96)}}
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<div id="login"><form id="lForm"><h2>Lo's logboek</h2><p class="note" id="lMsg">Log in met je e-mailadres.</p>
+<input type="email" id="lEmail" autocomplete="username" placeholder="E-mailadres" required>
+<input type="password" id="lPass" autocomplete="current-password" placeholder="Wachtwoord (min. 6 tekens)" required minlength="6">
+<button class="btn" type="submit" id="lIn">Inloggen</button>
+<button class="btn alt" type="button" id="lNew">Account aanmaken</button>
+<button class="btn alt" type="button" id="lReset">Wachtwoord vergeten</button>
+<p id="lErr" role="alert"></p></form></div>
+<header><div class="in">
+  <div class="brand"><svg class="logo" role="img" aria-label="Logo: LO met zwaantje" xmlns="http://www.w3.org/2000/svg" viewBox="53 10 210 210"><defs><linearGradient id="lolg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7b3594"/><stop offset=".55" stop-color="#44628f"/><stop offset="1" stop-color="#20a197"/></linearGradient>
+<clipPath id="lolr"><rect x="53" y="10" width="210" height="210" rx="48"/></clipPath><clipPath id="lolc"><path d="M 71.152344 58.316406 L 70.34375 170.300781 L 143.980469 171.105469 L 144.140625 157.894531 C 144.140625 157.894531 131.574219 157.570312 131.574219 157.085938 L 131.574219 58.316406 Z M 71.152344 58.316406 "/><path d="M 189.738281 56.867188 C 164.121094 56.867188 139.304688 76.683594 139.304688 113.101562 C 139.304688 149.515625 163.796875 172.554688 198.921875 172.554688 C 234.050781 172.554688 246.777344 143.070312 246.777344 116.324219 C 246.777344 73.300781 226.476562 56.867188 189.738281 56.867188 M 204.441406 119.691406 C 203.960938 121.144531 203.039062 122.386719 201.800781 123.292969 C 200.445312 124.28125 198.8125 124.832031 197.152344 125.082031 C 196.082031 125.246094 195.039062 125.308594 193.929688 125.277344 C 192.640625 125.234375 191.398438 125.152344 190.148438 124.90625 C 188.789062 124.636719 187.507812 124.089844 186.324219 123.382812 C 185.429688 122.851562 184.632812 122.203125 183.933594 121.441406 C 181.703125 119.003906 181.082031 115.867188 181.425781 112.628906 C 182.414062 112.894531 183.300781 113.054688 184.242188 112.585938 L 185.125 112.058594 C 186.71875 111.113281 188.28125 110.363281 190.199219 110.386719 C 191.429688 110.402344 192.59375 110.78125 193.589844 111.488281 C 193.980469 111.769531 194.328125 112.0625 194.652344 112.417969 C 195.347656 113.179688 195.921875 114.042969 196.257812 115.019531 C 196.402344 115.433594 196.488281 115.828125 196.679688 116.21875 C 196.992188 116.863281 197.484375 117.539062 198.242188 117.476562 C 198.644531 117.441406 198.96875 117.195312 199.097656 116.808594 C 199.320312 116.152344 199.097656 115.335938 198.820312 114.691406 C 198.445312 113.820312 197.929688 113.050781 197.300781 112.34375 L 195.851562 110.71875 C 195.320312 110.121094 194.839844 109.507812 194.398438 108.835938 C 193.292969 107.152344 192.71875 105.265625 193.867188 103.457031 C 194.492188 102.472656 195.34375 101.761719 196.421875 101.304688 C 197.652344 100.777344 199.011719 100.875 200.183594 101.535156 C 201.433594 102.242188 202.40625 103.410156 202.871094 104.777344 C 203.023438 105.214844 203.097656 105.664062 203.042969 106.117188 C 202.949219 106.925781 202.507812 107.617188 201.84375 108.082031 C 202.132812 108.488281 202.410156 108.882812 202.589844 109.335938 C 202.652344 109.492188 202.671875 109.644531 202.605469 109.800781 C 202.492188 109.835938 202.367188 109.816406 202.265625 109.753906 C 201.914062 109.542969 201.589844 109.3125 201.296875 109.019531 L 200.449219 108.175781 C 200.363281 108.089844 200.300781 107.992188 200.195312 107.925781 C 199.296875 107.335938 199.164062 106.296875 199.28125 105.273438 C 199.34375 104.753906 199.089844 104.289062 198.601562 104.097656 C 198.085938 103.898438 197.496094 103.992188 197.0625 104.34375 C 196.695312 104.644531 196.535156 105.089844 196.554688 105.566406 C 196.59375 106.621094 197.402344 107.75 198.136719 108.492188 L 198.300781 108.65625 L 199.433594 109.6875 L 200.75 110.800781 C 203 112.695312 204.777344 114.6875 204.746094 117.808594 C 204.738281 118.46875 204.648438 119.070312 204.441406 119.691406 "/></clipPath></defs>
+<rect x="53" y="10" width="210" height="210" rx="48" fill="url(#lolg)"/>
+<g clip-path="url(#lolc)"><rect x="53" y="10" width="210" height="210" fill="#c7bdba"/><circle cx="124.5" cy="69.6" r="0.4" fill="#ffffff" opacity="0.83"/><circle cx="80.9" cy="125.8" r="1.3" fill="#efe8ec" opacity="0.32"/><circle cx="145.4" cy="59.1" r="0.4" fill="#d8c27a" opacity="0.58"/><circle cx="220.1" cy="66.1" r="0.6" fill="#b9aeb3" opacity="0.71"/><circle cx="243.1" cy="125.0" r="1" fill="#ffffff" opacity="0.93"/><circle cx="71.9" cy="161.6" r="0.8" fill="#e6d9f0" opacity="0.39"/><circle cx="85.4" cy="90.1" r="0.6" fill="#ffffff" opacity="0.68"/><circle cx="184.4" cy="98.4" r="1.3" fill="#b9aeb3" opacity="0.34"/><circle cx="74.3" cy="76.8" r="1.3" fill="#e6d9f0" opacity="0.81"/><circle cx="151.5" cy="170.0" r="0.8" fill="#a99fa6" opacity="0.46"/><circle cx="97.2" cy="151.4" r="0.4" fill="#d8c27a" opacity="0.50"/><circle cx="157.1" cy="94.7" r="1" fill="#a99fa6" opacity="0.70"/><circle cx="76.9" cy="116.6" r="0.6" fill="#a99fa6" opacity="0.40"/><circle cx="155.9" cy="55.1" r="0.4" fill="#d8c27a" opacity="0.67"/><circle cx="229.3" cy="90.8" r="0.8" fill="#d8c27a" opacity="0.62"/><circle cx="214.4" cy="58.9" r="0.4" fill="#a99fa6" opacity="0.61"/><circle cx="189.2" cy="57.9" r="0.8" fill="#b9aeb3" opacity="0.68"/><circle cx="192.4" cy="107.9" r="1" fill="#b9aeb3" opacity="0.53"/><circle cx="241.7" cy="96.2" r="1.3" fill="#ffffff" opacity="0.62"/><circle cx="104.5" cy="87.4" r="0.6" fill="#e6d9f0" opacity="0.55"/><circle cx="228.6" cy="60.5" r="1" fill="#e6d9f0" opacity="0.66"/><circle cx="230.8" cy="156.5" r="1.3" fill="#a99fa6" opacity="0.76"/><circle cx="250.4" cy="138.8" r="1" fill="#efe8ec" opacity="0.40"/><circle cx="96.5" cy="80.2" r="0.6" fill="#ffffff" opacity="0.62"/><circle cx="174.9" cy="84.2" r="0.4" fill="#efe8ec" opacity="0.57"/><circle cx="133.2" cy="123.6" r="0.6" fill="#b9aeb3" opacity="0.86"/><circle cx="243.5" cy="135.1" r="0.4" fill="#e6d9f0" opacity="0.88"/><circle cx="211.2" cy="163.7" r="1.3" fill="#e6d9f0" opacity="0.56"/><circle cx="137.9" cy="112.6" r="1" fill="#ffffff" opacity="0.42"/><circle cx="250.1" cy="107.3" r="0.4" fill="#a99fa6" opacity="0.69"/><circle cx="82.5" cy="123.7" r="1.3" fill="#ffffff" opacity="0.92"/><circle cx="179.6" cy="59.1" r="0.6" fill="#d8c27a" opacity="0.54"/><circle cx="183.5" cy="174.2" r="1.3" fill="#a99fa6" opacity="0.61"/><circle cx="84.9" cy="113.4" r="1" fill="#e6d9f0" opacity="0.61"/><circle cx="79.3" cy="63.3" r="0.8" fill="#b9aeb3" opacity="0.47"/><circle cx="220.5" cy="71.0" r="0.4" fill="#efe8ec" opacity="0.92"/><circle cx="163.4" cy="69.1" r="1.3" fill="#ffffff" opacity="0.79"/><circle cx="119.6" cy="133.6" r="0.4" fill="#b9aeb3" opacity="0.85"/><circle cx="161.5" cy="168.1" r="0.8" fill="#efe8ec" opacity="0.65"/><circle cx="211.0" cy="92.9" r="0.6" fill="#d8c27a" opacity="0.83"/><circle cx="250.1" cy="160.8" r="0.6" fill="#e6d9f0" opacity="0.78"/><circle cx="106.1" cy="117.3" r="0.8" fill="#b9aeb3" opacity="0.32"/><circle cx="68.3" cy="86.3" r="0.8" fill="#efe8ec" opacity="0.75"/><circle cx="244.7" cy="108.1" r="0.8" fill="#a99fa6" opacity="0.35"/><circle cx="82.4" cy="111.1" r="0.8" fill="#efe8ec" opacity="0.61"/><circle cx="250.2" cy="129.3" r="0.4" fill="#e6d9f0" opacity="0.89"/><circle cx="128.4" cy="133.6" r="0.4" fill="#e6d9f0" opacity="0.81"/><circle cx="205.5" cy="112.1" r="0.6" fill="#e6d9f0" opacity="0.81"/><circle cx="126.2" cy="154.1" r="1" fill="#e6d9f0" opacity="0.56"/><circle cx="242.9" cy="144.2" r="0.6" fill="#efe8ec" opacity="0.32"/><circle cx="175.3" cy="110.5" r="0.6" fill="#d8c27a" opacity="0.84"/><circle cx="249.3" cy="135.4" r="0.8" fill="#efe8ec" opacity="0.66"/><circle cx="87.9" cy="51.9" r="0.4" fill="#d8c27a" opacity="0.79"/><circle cx="89.5" cy="178.3" r="0.6" fill="#efe8ec" opacity="0.32"/><circle cx="103.4" cy="115.2" r="1.3" fill="#a99fa6" opacity="0.47"/><circle cx="142.6" cy="67.0" r="0.8" fill="#e6d9f0" opacity="0.73"/><circle cx="217.9" cy="117.2" r="1.3" fill="#efe8ec" opacity="0.65"/><circle cx="162.5" cy="52.4" r="1" fill="#efe8ec" opacity="0.70"/><circle cx="210.4" cy="69.5" r="0.6" fill="#e6d9f0" opacity="0.70"/><circle cx="85.9" cy="58.0" r="1.3" fill="#d8c27a" opacity="0.66"/><circle cx="212.0" cy="63.8" r="1.3" fill="#ffffff" opacity="0.46"/><circle cx="115.6" cy="150.4" r="1.3" fill="#e6d9f0" opacity="0.67"/><circle cx="207.4" cy="168.6" r="1" fill="#a99fa6" opacity="0.70"/><circle cx="159.1" cy="116.6" r="0.8" fill="#e6d9f0" opacity="0.63"/><circle cx="216.4" cy="116.0" r="0.6" fill="#b9aeb3" opacity="0.64"/><circle cx="229.4" cy="170.6" r="1.3" fill="#efe8ec" opacity="0.85"/><circle cx="89.1" cy="65.8" r="1" fill="#a99fa6" opacity="0.35"/><circle cx="108.7" cy="59.5" r="0.8" fill="#ffffff" opacity="0.88"/><circle cx="92.3" cy="143.1" r="0.8" fill="#efe8ec" opacity="0.46"/><circle cx="89.1" cy="110.8" r="0.4" fill="#e6d9f0" opacity="0.88"/><circle cx="93.9" cy="136.8" r="0.6" fill="#efe8ec" opacity="0.76"/><circle cx="251.9" cy="102.5" r="1" fill="#efe8ec" opacity="0.53"/><circle cx="80.5" cy="97.6" r="0.8" fill="#d8c27a" opacity="0.60"/><circle cx="196.6" cy="100.0" r="1.3" fill="#d8c27a" opacity="0.49"/><circle cx="245.5" cy="64.7" r="0.6" fill="#ffffff" opacity="0.35"/><circle cx="114.7" cy="167.8" r="0.6" fill="#a99fa6" opacity="0.79"/><circle cx="218.8" cy="160.4" r="0.8" fill="#e6d9f0" opacity="0.40"/><circle cx="237.6" cy="124.2" r="0.8" fill="#ffffff" opacity="0.48"/><circle cx="214.9" cy="73.8" r="0.4" fill="#a99fa6" opacity="0.91"/><circle cx="183.5" cy="154.2" r="0.4" fill="#d8c27a" opacity="0.86"/><circle cx="75.7" cy="162.2" r="1" fill="#ffffff" opacity="0.52"/><circle cx="168.1" cy="170.5" r="0.8" fill="#d8c27a" opacity="0.38"/><circle cx="163.1" cy="81.0" r="0.4" fill="#efe8ec" opacity="0.47"/><circle cx="97.4" cy="171.2" r="0.8" fill="#d8c27a" opacity="0.79"/><circle cx="118.1" cy="115.0" r="0.6" fill="#a99fa6" opacity="0.53"/><circle cx="66.5" cy="82.6" r="0.4" fill="#ffffff" opacity="0.78"/><circle cx="167.7" cy="74.6" r="1" fill="#efe8ec" opacity="0.91"/><circle cx="83.2" cy="156.5" r="1" fill="#b9aeb3" opacity="0.62"/><circle cx="221.6" cy="101.1" r="1.3" fill="#a99fa6" opacity="0.75"/><circle cx="249.7" cy="94.6" r="0.6" fill="#e6d9f0" opacity="0.94"/><circle cx="249.6" cy="158.8" r="0.4" fill="#ffffff" opacity="0.71"/><circle cx="230.2" cy="106.0" r="0.4" fill="#ffffff" opacity="0.73"/><circle cx="135.4" cy="115.8" r="0.8" fill="#d8c27a" opacity="0.46"/><circle cx="118.7" cy="109.7" r="0.6" fill="#a99fa6" opacity="0.59"/><circle cx="113.0" cy="175.0" r="1.3" fill="#a99fa6" opacity="0.46"/><circle cx="246.5" cy="90.2" r="0.8" fill="#efe8ec" opacity="0.30"/><circle cx="135.5" cy="111.7" r="1.3" fill="#b9aeb3" opacity="0.43"/><circle cx="158.9" cy="50.6" r="0.8" fill="#ffffff" opacity="0.39"/><circle cx="174.5" cy="101.2" r="0.8" fill="#a99fa6" opacity="0.71"/><circle cx="79.1" cy="174.5" r="0.6" fill="#b9aeb3" opacity="0.88"/><circle cx="212.0" cy="127.6" r="0.8" fill="#b9aeb3" opacity="0.94"/><circle cx="91.4" cy="144.1" r="0.6" fill="#ffffff" opacity="0.84"/><circle cx="198.9" cy="116.7" r="1" fill="#b9aeb3" opacity="0.76"/><circle cx="159.1" cy="168.3" r="1.3" fill="#d8c27a" opacity="0.84"/><circle cx="215.9" cy="157.4" r="1.3" fill="#b9aeb3" opacity="0.74"/><circle cx="194.7" cy="79.9" r="0.4" fill="#ffffff" opacity="0.39"/><circle cx="131.5" cy="63.6" r="1" fill="#d8c27a" opacity="0.33"/><circle cx="66.6" cy="119.1" r="0.6" fill="#e6d9f0" opacity="0.47"/><circle cx="149.8" cy="59.1" r="1.3" fill="#d8c27a" opacity="0.36"/><circle cx="162.9" cy="146.9" r="1" fill="#a99fa6" opacity="0.83"/><circle cx="223.8" cy="80.5" r="0.6" fill="#efe8ec" opacity="0.78"/><circle cx="248.4" cy="114.2" r="1" fill="#ffffff" opacity="0.61"/><circle cx="192.9" cy="149.7" r="1.3" fill="#b9aeb3" opacity="0.72"/><circle cx="77.7" cy="69.2" r="0.8" fill="#b9aeb3" opacity="0.78"/><circle cx="120.8" cy="123.8" r="0.4" fill="#e6d9f0" opacity="0.34"/><circle cx="114.1" cy="137.4" r="0.6" fill="#b9aeb3" opacity="0.62"/><circle cx="197.7" cy="87.1" r="1" fill="#e6d9f0" opacity="0.80"/><circle cx="251.7" cy="121.4" r="0.8" fill="#ffffff" opacity="0.91"/><circle cx="66.3" cy="109.7" r="1.3" fill="#e6d9f0" opacity="0.95"/><circle cx="136.5" cy="169.2" r="0.6" fill="#ffffff" opacity="0.68"/><circle cx="89.9" cy="118.1" r="0.8" fill="#efe8ec" opacity="0.69"/><circle cx="183.0" cy="86.3" r="0.4" fill="#b9aeb3" opacity="0.54"/><circle cx="157.6" cy="163.9" r="1" fill="#ffffff" opacity="0.40"/><circle cx="243.5" cy="138.6" r="1" fill="#a99fa6" opacity="0.77"/><circle cx="142.1" cy="98.9" r="0.4" fill="#a99fa6" opacity="0.30"/><circle cx="205.6" cy="159.1" r="0.4" fill="#efe8ec" opacity="0.76"/><circle cx="234.3" cy="87.7" r="0.8" fill="#ffffff" opacity="0.56"/><circle cx="252.8" cy="126.6" r="0.8" fill="#e6d9f0" opacity="0.79"/><circle cx="225.3" cy="86.5" r="0.4" fill="#b9aeb3" opacity="0.49"/><circle cx="240.8" cy="82.4" r="0.8" fill="#e6d9f0" opacity="0.63"/><circle cx="99.1" cy="98.5" r="1" fill="#ffffff" opacity="0.83"/><circle cx="182.9" cy="168.7" r="1.3" fill="#d8c27a" opacity="0.43"/><circle cx="78.3" cy="171.4" r="1" fill="#e6d9f0" opacity="0.70"/><circle cx="89.3" cy="163.0" r="1" fill="#ffffff" opacity="0.89"/><circle cx="167.5" cy="72.2" r="1" fill="#a99fa6" opacity="0.48"/><circle cx="111.6" cy="146.0" r="0.8" fill="#e6d9f0" opacity="0.73"/><circle cx="120.2" cy="122.5" r="1" fill="#ffffff" opacity="0.41"/><circle cx="93.7" cy="77.0" r="1" fill="#d8c27a" opacity="0.44"/><circle cx="235.2" cy="179.5" r="1" fill="#e6d9f0" opacity="0.39"/><circle cx="99.6" cy="61.8" r="0.8" fill="#d8c27a" opacity="0.36"/><circle cx="108.4" cy="83.6" r="1.3" fill="#efe8ec" opacity="0.88"/><circle cx="205.4" cy="103.7" r="1" fill="#b9aeb3" opacity="0.64"/><circle cx="134.6" cy="94.0" r="0.4" fill="#e6d9f0" opacity="0.48"/><circle cx="246.9" cy="66.4" r="1.3" fill="#d8c27a" opacity="0.71"/><circle cx="226.9" cy="78.1" r="0.8" fill="#efe8ec" opacity="0.55"/><circle cx="185.7" cy="106.1" r="0.8" fill="#ffffff" opacity="0.38"/><circle cx="143.8" cy="149.3" r="1" fill="#d8c27a" opacity="0.62"/><circle cx="76.9" cy="170.9" r="1.3" fill="#e6d9f0" opacity="0.93"/><circle cx="110.2" cy="64.2" r="0.6" fill="#efe8ec" opacity="0.64"/><circle cx="192.6" cy="172.4" r="1" fill="#ffffff" opacity="0.66"/><circle cx="70.5" cy="151.7" r="0.6" fill="#d8c27a" opacity="0.90"/><circle cx="185.6" cy="89.5" r="0.6" fill="#b9aeb3" opacity="0.46"/><circle cx="183.9" cy="140.8" r="0.4" fill="#ffffff" opacity="0.35"/><circle cx="162.6" cy="125.8" r="1" fill="#a99fa6" opacity="0.45"/><circle cx="177.2" cy="51.4" r="0.8" fill="#e6d9f0" opacity="0.48"/><circle cx="123.1" cy="159.1" r="0.6" fill="#e6d9f0" opacity="0.64"/><circle cx="166.9" cy="53.8" r="1" fill="#b9aeb3" opacity="0.72"/><circle cx="73.5" cy="75.2" r="1" fill="#ffffff" opacity="0.47"/><circle cx="189.8" cy="170.3" r="0.6" fill="#e6d9f0" opacity="0.32"/><circle cx="127.2" cy="104.7" r="1" fill="#efe8ec" opacity="0.30"/><circle cx="118.5" cy="159.9" r="0.4" fill="#efe8ec" opacity="0.62"/><circle cx="101.1" cy="149.6" r="0.6" fill="#efe8ec" opacity="0.60"/><circle cx="113.4" cy="165.6" r="0.4" fill="#d8c27a" opacity="0.62"/><circle cx="98.6" cy="79.0" r="1" fill="#b9aeb3" opacity="0.34"/><circle cx="176.0" cy="169.9" r="0.4" fill="#efe8ec" opacity="0.32"/><circle cx="176.3" cy="104.0" r="0.4" fill="#efe8ec" opacity="0.56"/><circle cx="233.7" cy="164.9" r="0.4" fill="#ffffff" opacity="0.91"/><circle cx="125.6" cy="74.1" r="1.3" fill="#b9aeb3" opacity="0.60"/><circle cx="122.2" cy="144.3" r="0.8" fill="#a99fa6" opacity="0.59"/><circle cx="83.7" cy="60.2" r="0.4" fill="#a99fa6" opacity="0.57"/><circle cx="231.2" cy="122.9" r="0.6" fill="#e6d9f0" opacity="0.53"/><circle cx="219.1" cy="156.9" r="1" fill="#ffffff" opacity="0.33"/><circle cx="153.0" cy="98.5" r="1" fill="#efe8ec" opacity="0.51"/><circle cx="203.1" cy="111.7" r="1" fill="#efe8ec" opacity="0.83"/><circle cx="208.7" cy="55.3" r="0.4" fill="#e6d9f0" opacity="0.34"/><circle cx="237.8" cy="83.4" r="0.4" fill="#d8c27a" opacity="0.52"/><circle cx="114.7" cy="174.5" r="1.3" fill="#ffffff" opacity="0.47"/><circle cx="199.2" cy="91.1" r="0.8" fill="#a99fa6" opacity="0.30"/><circle cx="206.6" cy="169.1" r="0.4" fill="#ffffff" opacity="0.84"/><circle cx="83.4" cy="143.0" r="1" fill="#e6d9f0" opacity="0.81"/><circle cx="236.6" cy="155.9" r="0.6" fill="#e6d9f0" opacity="0.42"/><circle cx="215.5" cy="146.0" r="0.6" fill="#d8c27a" opacity="0.45"/><circle cx="226.6" cy="109.9" r="1.3" fill="#ffffff" opacity="0.63"/><circle cx="137.4" cy="70.8" r="1" fill="#ffffff" opacity="0.72"/><circle cx="154.5" cy="120.8" r="0.6" fill="#e6d9f0" opacity="0.87"/><circle cx="250.7" cy="84.4" r="0.4" fill="#efe8ec" opacity="0.36"/><circle cx="157.7" cy="142.3" r="1" fill="#efe8ec" opacity="0.45"/><circle cx="142.2" cy="130.6" r="0.6" fill="#b9aeb3" opacity="0.65"/><circle cx="210.0" cy="148.7" r="0.8" fill="#a99fa6" opacity="0.48"/><circle cx="113.9" cy="83.0" r="0.8" fill="#efe8ec" opacity="0.59"/><circle cx="98.3" cy="80.6" r="0.8" fill="#d8c27a" opacity="0.42"/><circle cx="75.3" cy="82.7" r="0.6" fill="#d8c27a" opacity="0.64"/><circle cx="186.4" cy="63.1" r="1" fill="#ffffff" opacity="0.37"/><circle cx="153.2" cy="156.5" r="1" fill="#a99fa6" opacity="0.33"/><circle cx="118.8" cy="65.5" r="0.6" fill="#d8c27a" opacity="0.93"/><circle cx="173.8" cy="170.9" r="0.8" fill="#d8c27a" opacity="0.86"/><circle cx="148.3" cy="83.8" r="0.4" fill="#ffffff" opacity="0.71"/><circle cx="197.8" cy="95.5" r="0.4" fill="#a99fa6" opacity="0.52"/><circle cx="71.4" cy="180.0" r="0.4" fill="#d8c27a" opacity="0.78"/><circle cx="236.7" cy="155.9" r="0.8" fill="#e6d9f0" opacity="0.74"/><circle cx="98.2" cy="90.6" r="0.6" fill="#ffffff" opacity="0.82"/><circle cx="167.1" cy="58.2" r="0.4" fill="#e6d9f0" opacity="0.73"/><circle cx="92.4" cy="119.4" r="0.6" fill="#e6d9f0" opacity="0.75"/><circle cx="140.9" cy="86.8" r="0.8" fill="#e6d9f0" opacity="0.92"/><circle cx="122.3" cy="123.6" r="0.8" fill="#e6d9f0" opacity="0.57"/><circle cx="227.2" cy="179.6" r="0.8" fill="#b9aeb3" opacity="0.43"/><circle cx="201.3" cy="76.5" r="0.4" fill="#e6d9f0" opacity="0.89"/><circle cx="143.5" cy="156.6" r="1" fill="#d8c27a" opacity="0.87"/><circle cx="150.6" cy="71.1" r="0.4" fill="#ffffff" opacity="0.66"/><circle cx="184.7" cy="168.3" r="0.4" fill="#d8c27a" opacity="0.70"/><circle cx="133.5" cy="115.6" r="0.6" fill="#a99fa6" opacity="0.48"/><circle cx="162.0" cy="170.3" r="0.4" fill="#e6d9f0" opacity="0.62"/><circle cx="215.9" cy="175.7" r="0.6" fill="#a99fa6" opacity="0.38"/><circle cx="242.2" cy="176.8" r="1" fill="#a99fa6" opacity="0.33"/><circle cx="239.0" cy="100.4" r="1.3" fill="#b9aeb3" opacity="0.84"/><circle cx="93.5" cy="152.2" r="0.6" fill="#d8c27a" opacity="0.56"/><circle cx="223.8" cy="157.8" r="0.6" fill="#d8c27a" opacity="0.44"/><circle cx="139.0" cy="117.3" r="1" fill="#a99fa6" opacity="0.38"/><circle cx="109.9" cy="144.2" r="0.6" fill="#ffffff" opacity="0.87"/><circle cx="223.1" cy="137.4" r="0.8" fill="#ffffff" opacity="0.55"/><circle cx="149.6" cy="160.4" r="0.8" fill="#b9aeb3" opacity="0.57"/><circle cx="173.7" cy="105.3" r="0.8" fill="#e6d9f0" opacity="0.63"/><circle cx="97.0" cy="50.5" r="1" fill="#e6d9f0" opacity="0.45"/><circle cx="208.1" cy="151.4" r="1" fill="#efe8ec" opacity="0.83"/><circle cx="139.1" cy="58.7" r="0.8" fill="#e6d9f0" opacity="0.54"/><circle cx="215.4" cy="115.6" r="0.4" fill="#ffffff" opacity="0.71"/><circle cx="78.6" cy="145.4" r="1.3" fill="#ffffff" opacity="0.34"/><circle cx="158.7" cy="99.1" r="0.6" fill="#ffffff" opacity="0.86"/><circle cx="252.3" cy="145.2" r="0.4" fill="#efe8ec" opacity="0.39"/><circle cx="231.3" cy="87.4" r="0.6" fill="#b9aeb3" opacity="0.81"/><circle cx="239.8" cy="58.5" r="0.8" fill="#d8c27a" opacity="0.79"/><circle cx="93.2" cy="166.5" r="0.8" fill="#e6d9f0" opacity="0.39"/><circle cx="158.4" cy="169.6" r="0.6" fill="#d8c27a" opacity="0.47"/><circle cx="159.1" cy="91.5" r="0.4" fill="#efe8ec" opacity="0.42"/><circle cx="93.6" cy="171.7" r="0.8" fill="#e6d9f0" opacity="0.41"/><circle cx="212.1" cy="65.0" r="1.3" fill="#ffffff" opacity="0.71"/><circle cx="131.4" cy="163.5" r="1.3" fill="#d8c27a" opacity="0.68"/><circle cx="230.7" cy="63.6" r="1.3" fill="#b9aeb3" opacity="0.86"/><circle cx="203.2" cy="98.3" r="1" fill="#a99fa6" opacity="0.68"/><circle cx="131.4" cy="149.4" r="1" fill="#efe8ec" opacity="0.41"/><circle cx="204.3" cy="56.3" r="1.3" fill="#a99fa6" opacity="0.50"/><circle cx="246.5" cy="163.1" r="0.8" fill="#b9aeb3" opacity="0.30"/><circle cx="69.4" cy="69.4" r="1.3" fill="#b9aeb3" opacity="0.58"/><circle cx="160.4" cy="166.4" r="0.6" fill="#e6d9f0" opacity="0.45"/><circle cx="187.1" cy="52.9" r="0.4" fill="#d8c27a" opacity="0.53"/><circle cx="83.2" cy="96.4" r="0.6" fill="#e6d9f0" opacity="0.68"/><circle cx="174.9" cy="76.5" r="1.3" fill="#e6d9f0" opacity="0.40"/><circle cx="65.7" cy="154.2" r="0.6" fill="#e6d9f0" opacity="0.36"/><circle cx="184.3" cy="163.3" r="0.8" fill="#e6d9f0" opacity="0.83"/><circle cx="246.8" cy="57.3" r="1.3" fill="#a99fa6" opacity="0.69"/><circle cx="172.9" cy="128.2" r="1.3" fill="#b9aeb3" opacity="0.62"/><circle cx="94.4" cy="50.1" r="0.4" fill="#d8c27a" opacity="0.32"/><circle cx="98.3" cy="70.7" r="0.4" fill="#ffffff" opacity="0.70"/><circle cx="187.8" cy="75.6" r="1" fill="#efe8ec" opacity="0.64"/><circle cx="185.1" cy="134.2" r="1" fill="#d8c27a" opacity="0.41"/><circle cx="121.8" cy="89.0" r="0.4" fill="#b9aeb3" opacity="0.81"/><circle cx="198.9" cy="50.8" r="1" fill="#b9aeb3" opacity="0.89"/><circle cx="78.3" cy="135.2" r="0.6" fill="#efe8ec" opacity="0.95"/><circle cx="112.7" cy="133.7" r="0.4" fill="#a99fa6" opacity="0.88"/><circle cx="238.8" cy="172.6" r="0.8" fill="#b9aeb3" opacity="0.33"/><circle cx="183.8" cy="138.3" r="1.3" fill="#a99fa6" opacity="0.49"/><circle cx="239.4" cy="166.2" r="0.4" fill="#d8c27a" opacity="0.31"/><circle cx="112.5" cy="80.7" r="0.6" fill="#efe8ec" opacity="0.78"/><circle cx="125.1" cy="164.4" r="0.8" fill="#d8c27a" opacity="0.46"/><circle cx="235.4" cy="132.0" r="1.3" fill="#e6d9f0" opacity="0.61"/><circle cx="163.8" cy="50.8" r="0.4" fill="#e6d9f0" opacity="0.92"/><circle cx="107.4" cy="165.0" r="0.6" fill="#e6d9f0" opacity="0.70"/><circle cx="77.8" cy="168.4" r="0.6" fill="#ffffff" opacity="0.32"/><circle cx="83.3" cy="170.8" r="0.8" fill="#efe8ec" opacity="0.76"/><circle cx="68.9" cy="68.0" r="0.4" fill="#b9aeb3" opacity="0.34"/><circle cx="71.9" cy="161.3" r="0.8" fill="#efe8ec" opacity="0.83"/><circle cx="218.7" cy="165.9" r="0.4" fill="#b9aeb3" opacity="0.91"/><circle cx="83.4" cy="76.7" r="0.4" fill="#ffffff" opacity="0.32"/><circle cx="224.1" cy="155.6" r="0.4" fill="#b9aeb3" opacity="0.71"/><circle cx="153.7" cy="67.2" r="0.6" fill="#a99fa6" opacity="0.51"/><circle cx="143.5" cy="52.7" r="0.8" fill="#a99fa6" opacity="0.33"/><circle cx="207.4" cy="168.3" r="1.3" fill="#d8c27a" opacity="0.61"/><circle cx="117.7" cy="146.9" r="1" fill="#ffffff" opacity="0.58"/><circle cx="209.9" cy="95.1" r="0.4" fill="#d8c27a" opacity="0.67"/><circle cx="198.7" cy="157.6" r="1.3" fill="#a99fa6" opacity="0.41"/><circle cx="63.2" cy="76.3" r="0.4" fill="#ffffff" opacity="0.53"/><circle cx="81.2" cy="140.4" r="0.6" fill="#e6d9f0" opacity="0.69"/><circle cx="244.9" cy="117.0" r="1.3" fill="#efe8ec" opacity="0.48"/><circle cx="103.8" cy="140.9" r="1" fill="#efe8ec" opacity="0.37"/><circle cx="183.9" cy="60.5" r="1.3" fill="#ffffff" opacity="0.71"/><circle cx="130.6" cy="102.2" r="1" fill="#b9aeb3" opacity="0.36"/><circle cx="231.8" cy="53.3" r="0.6" fill="#a99fa6" opacity="0.47"/><circle cx="234.2" cy="115.2" r="1" fill="#b9aeb3" opacity="0.45"/><circle cx="150.6" cy="119.1" r="1.3" fill="#b9aeb3" opacity="0.32"/><circle cx="173.5" cy="117.8" r="1" fill="#b9aeb3" opacity="0.66"/><circle cx="124.4" cy="110.2" r="0.8" fill="#d8c27a" opacity="0.45"/><circle cx="126.5" cy="133.6" r="0.6" fill="#d8c27a" opacity="0.42"/><circle cx="120.3" cy="141.4" r="1.3" fill="#efe8ec" opacity="0.77"/><circle cx="248.2" cy="144.0" r="1.3" fill="#d8c27a" opacity="0.53"/><circle cx="107.9" cy="174.3" r="0.8" fill="#b9aeb3" opacity="0.95"/><circle cx="94.3" cy="135.5" r="0.6" fill="#e6d9f0" opacity="0.40"/><circle cx="91.2" cy="89.3" r="0.8" fill="#e6d9f0" opacity="0.48"/><circle cx="83.8" cy="168.5" r="0.8" fill="#efe8ec" opacity="0.88"/><circle cx="151.1" cy="51.6" r="1" fill="#b9aeb3" opacity="0.44"/><circle cx="249.4" cy="88.5" r="0.4" fill="#efe8ec" opacity="0.47"/><circle cx="203.3" cy="50.7" r="0.6" fill="#e6d9f0" opacity="0.76"/><circle cx="174.6" cy="134.1" r="0.6" fill="#b9aeb3" opacity="0.77"/><circle cx="230.2" cy="150.6" r="1.3" fill="#efe8ec" opacity="0.74"/><circle cx="184.9" cy="109.0" r="0.8" fill="#a99fa6" opacity="0.71"/><circle cx="81.6" cy="104.5" r="1" fill="#b9aeb3" opacity="0.76"/><circle cx="92.7" cy="160.4" r="1" fill="#e6d9f0" opacity="0.31"/><circle cx="226.1" cy="117.4" r="0.6" fill="#b9aeb3" opacity="0.51"/><circle cx="65.0" cy="158.1" r="0.4" fill="#ffffff" opacity="0.46"/><circle cx="104.4" cy="143.1" r="0.6" fill="#d8c27a" opacity="0.53"/><circle cx="224.0" cy="109.4" r="0.6" fill="#b9aeb3" opacity="0.61"/><circle cx="66.1" cy="153.0" r="0.8" fill="#d8c27a" opacity="0.52"/><circle cx="204.0" cy="109.4" r="0.6" fill="#e6d9f0" opacity="0.63"/><circle cx="240.2" cy="144.8" r="1.3" fill="#a99fa6" opacity="0.71"/><circle cx="111.0" cy="99.6" r="0.4" fill="#ffffff" opacity="0.35"/><circle cx="236.9" cy="131.7" r="0.8" fill="#d8c27a" opacity="0.47"/><circle cx="105.6" cy="146.4" r="1.3" fill="#efe8ec" opacity="0.95"/><circle cx="245.6" cy="110.1" r="0.6" fill="#efe8ec" opacity="0.90"/><circle cx="76.1" cy="153.8" r="0.6" fill="#e6d9f0" opacity="0.72"/><circle cx="199.9" cy="155.9" r="0.6" fill="#a99fa6" opacity="0.73"/><circle cx="220.8" cy="153.4" r="1" fill="#e6d9f0" opacity="0.95"/><circle cx="207.4" cy="134.4" r="1" fill="#a99fa6" opacity="0.81"/><circle cx="106.8" cy="141.5" r="0.8" fill="#e6d9f0" opacity="0.74"/><circle cx="154.5" cy="154.7" r="0.8" fill="#a99fa6" opacity="0.46"/><circle cx="120.3" cy="112.3" r="1" fill="#d8c27a" opacity="0.71"/><circle cx="188.3" cy="97.1" r="0.8" fill="#e6d9f0" opacity="0.34"/><circle cx="220.3" cy="167.8" r="0.6" fill="#d8c27a" opacity="0.84"/><circle cx="183.3" cy="51.9" r="0.4" fill="#efe8ec" opacity="0.92"/><circle cx="187.6" cy="82.5" r="0.4" fill="#d8c27a" opacity="0.39"/><circle cx="107.4" cy="150.9" r="0.8" fill="#efe8ec" opacity="0.44"/><circle cx="139.5" cy="119.5" r="1.3" fill="#b9aeb3" opacity="0.70"/><circle cx="211.4" cy="136.9" r="1.3" fill="#b9aeb3" opacity="0.85"/><circle cx="100.5" cy="140.1" r="1.3" fill="#ffffff" opacity="0.78"/><circle cx="146.3" cy="164.7" r="1.3" fill="#ffffff" opacity="0.47"/><circle cx="107.5" cy="68.1" r="1" fill="#d8c27a" opacity="0.34"/><circle cx="151.7" cy="68.8" r="1" fill="#efe8ec" opacity="0.62"/><circle cx="165.5" cy="162.2" r="0.4" fill="#efe8ec" opacity="0.85"/><circle cx="151.9" cy="123.1" r="0.8" fill="#e6d9f0" opacity="0.54"/><circle cx="142.6" cy="174.9" r="0.4" fill="#efe8ec" opacity="0.71"/><circle cx="183.9" cy="53.7" r="1.3" fill="#ffffff" opacity="0.74"/><circle cx="240.0" cy="93.0" r="0.4" fill="#d8c27a" opacity="0.61"/><circle cx="206.9" cy="68.8" r="0.6" fill="#b9aeb3" opacity="0.57"/><circle cx="87.1" cy="62.3" r="0.8" fill="#a99fa6" opacity="0.61"/><circle cx="162.9" cy="150.2" r="0.6" fill="#a99fa6" opacity="0.58"/><circle cx="143.3" cy="122.0" r="0.8" fill="#a99fa6" opacity="0.53"/><circle cx="156.8" cy="93.4" r="0.8" fill="#d8c27a" opacity="0.52"/><circle cx="101.7" cy="114.0" r="0.4" fill="#a99fa6" opacity="0.43"/><circle cx="198.5" cy="66.6" r="0.4" fill="#ffffff" opacity="0.56"/><circle cx="168.3" cy="102.8" r="1.3" fill="#ffffff" opacity="0.56"/><circle cx="83.6" cy="56.0" r="1" fill="#d8c27a" opacity="0.80"/><circle cx="74.4" cy="115.1" r="1.3" fill="#d8c27a" opacity="0.54"/><circle cx="90.9" cy="137.6" r="1.3" fill="#b9aeb3" opacity="0.35"/><circle cx="70.5" cy="132.4" r="0.6" fill="#ffffff" opacity="0.73"/><circle cx="228.1" cy="104.8" r="0.4" fill="#b9aeb3" opacity="0.31"/><circle cx="228.7" cy="68.0" r="0.8" fill="#d8c27a" opacity="0.76"/><circle cx="226.9" cy="74.0" r="0.4" fill="#a99fa6" opacity="0.31"/><circle cx="170.6" cy="125.2" r="0.4" fill="#e6d9f0" opacity="0.67"/><circle cx="70.5" cy="65.5" r="1" fill="#d8c27a" opacity="0.75"/><circle cx="139.9" cy="58.7" r="1" fill="#d8c27a" opacity="0.68"/><circle cx="241.2" cy="177.5" r="1" fill="#e6d9f0" opacity="0.66"/><circle cx="78.8" cy="111.4" r="0.6" fill="#b9aeb3" opacity="0.31"/><circle cx="63.9" cy="138.9" r="0.4" fill="#ffffff" opacity="0.44"/><circle cx="86.1" cy="111.4" r="0.8" fill="#b9aeb3" opacity="0.67"/><circle cx="148.6" cy="146.7" r="0.4" fill="#a99fa6" opacity="0.80"/><circle cx="198.6" cy="161.2" r="0.4" fill="#a99fa6" opacity="0.71"/><circle cx="197.8" cy="109.9" r="0.8" fill="#ffffff" opacity="0.77"/><circle cx="65.2" cy="51.9" r="1.3" fill="#ffffff" opacity="0.55"/><circle cx="122.4" cy="128.0" r="1" fill="#d8c27a" opacity="0.34"/><circle cx="132.8" cy="124.7" r="1" fill="#e6d9f0" opacity="0.74"/><circle cx="90.5" cy="153.7" r="0.8" fill="#b9aeb3" opacity="0.41"/><circle cx="215.4" cy="112.0" r="1" fill="#a99fa6" opacity="0.81"/><circle cx="170.7" cy="88.0" r="0.4" fill="#d8c27a" opacity="0.93"/><circle cx="196.6" cy="157.6" r="0.8" fill="#d8c27a" opacity="0.77"/><circle cx="65.9" cy="69.6" r="0.8" fill="#d8c27a" opacity="0.58"/><circle cx="231.7" cy="99.0" r="1" fill="#d8c27a" opacity="0.80"/><circle cx="107.5" cy="108.7" r="0.4" fill="#a99fa6" opacity="0.47"/><circle cx="143.3" cy="126.3" r="0.4" fill="#a99fa6" opacity="0.84"/><circle cx="217.2" cy="162.7" r="1.3" fill="#efe8ec" opacity="0.48"/><circle cx="224.7" cy="154.9" r="1" fill="#a99fa6" opacity="0.65"/><circle cx="165.6" cy="113.0" r="1" fill="#efe8ec" opacity="0.81"/><circle cx="200.2" cy="177.7" r="0.8" fill="#d8c27a" opacity="0.34"/><circle cx="138.1" cy="142.1" r="0.8" fill="#d8c27a" opacity="0.79"/><circle cx="213.4" cy="109.8" r="0.4" fill="#d8c27a" opacity="0.82"/><circle cx="209.7" cy="80.3" r="1.3" fill="#d8c27a" opacity="0.88"/><circle cx="231.2" cy="117.8" r="1" fill="#d8c27a" opacity="0.68"/><circle cx="98.9" cy="75.0" r="0.6" fill="#b9aeb3" opacity="0.49"/><circle cx="172.8" cy="96.7" r="1.3" fill="#efe8ec" opacity="0.46"/><circle cx="238.3" cy="114.1" r="0.4" fill="#a99fa6" opacity="0.71"/><circle cx="212.6" cy="70.3" r="1.3" fill="#ffffff" opacity="0.52"/><circle cx="161.7" cy="52.7" r="0.4" fill="#efe8ec" opacity="0.94"/><circle cx="227.6" cy="113.2" r="1.3" fill="#efe8ec" opacity="0.47"/><circle cx="211.0" cy="105.4" r="1" fill="#d8c27a" opacity="0.83"/><circle cx="246.1" cy="83.0" r="0.4" fill="#a99fa6" opacity="0.43"/><circle cx="97.3" cy="60.9" r="0.4" fill="#ffffff" opacity="0.66"/><circle cx="228.4" cy="109.6" r="0.4" fill="#d8c27a" opacity="0.72"/><circle cx="238.2" cy="141.8" r="0.4" fill="#a99fa6" opacity="0.51"/><circle cx="107.3" cy="61.7" r="1.3" fill="#e6d9f0" opacity="0.42"/><circle cx="224.4" cy="98.2" r="0.6" fill="#b9aeb3" opacity="0.44"/><circle cx="70.3" cy="83.3" r="0.8" fill="#ffffff" opacity="0.89"/><circle cx="234.9" cy="158.8" r="0.4" fill="#a99fa6" opacity="0.81"/><circle cx="197.8" cy="134.1" r="1" fill="#ffffff" opacity="0.37"/><circle cx="123.4" cy="50.8" r="0.6" fill="#b9aeb3" opacity="0.79"/><circle cx="175.1" cy="107.4" r="0.4" fill="#e6d9f0" opacity="0.51"/><circle cx="111.8" cy="66.1" r="1" fill="#e6d9f0" opacity="0.41"/><circle cx="108.3" cy="68.6" r="0.4" fill="#e6d9f0" opacity="0.77"/><circle cx="100.1" cy="54.7" r="0.6" fill="#ffffff" opacity="0.91"/><circle cx="227.7" cy="165.5" r="0.6" fill="#e6d9f0" opacity="0.92"/><circle cx="238.9" cy="100.1" r="0.4" fill="#b9aeb3" opacity="0.35"/><circle cx="247.7" cy="91.9" r="0.6" fill="#e6d9f0" opacity="0.38"/><circle cx="132.5" cy="93.2" r="0.4" fill="#efe8ec" opacity="0.76"/><circle cx="168.1" cy="68.8" r="0.6" fill="#a99fa6" opacity="0.57"/><circle cx="109.9" cy="53.3" r="1.3" fill="#a99fa6" opacity="0.52"/><circle cx="94.9" cy="113.8" r="0.8" fill="#e6d9f0" opacity="0.89"/><circle cx="84.7" cy="177.2" r="0.4" fill="#b9aeb3" opacity="0.88"/><circle cx="190.0" cy="77.5" r="1" fill="#a99fa6" opacity="0.38"/><circle cx="206.4" cy="176.2" r="1" fill="#a99fa6" opacity="0.95"/><circle cx="238.8" cy="62.7" r="0.8" fill="#e6d9f0" opacity="0.88"/><circle cx="73.9" cy="144.4" r="0.8" fill="#efe8ec" opacity="0.94"/><circle cx="66.0" cy="154.9" r="0.8" fill="#d8c27a" opacity="0.39"/><circle cx="63.4" cy="158.2" r="1.3" fill="#a99fa6" opacity="0.42"/><circle cx="145.7" cy="168.6" r="0.6" fill="#a99fa6" opacity="0.67"/><circle cx="89.2" cy="73.4" r="0.6" fill="#b9aeb3" opacity="0.41"/><circle cx="177.1" cy="157.8" r="1.3" fill="#b9aeb3" opacity="0.62"/><circle cx="115.0" cy="76.8" r="1.3" fill="#b9aeb3" opacity="0.76"/><circle cx="217.2" cy="125.8" r="0.6" fill="#ffffff" opacity="0.34"/><circle cx="202.2" cy="103.1" r="0.4" fill="#d8c27a" opacity="0.83"/><circle cx="126.7" cy="159.4" r="1" fill="#ffffff" opacity="0.31"/><circle cx="235.9" cy="112.0" r="0.8" fill="#efe8ec" opacity="0.42"/><circle cx="221.0" cy="97.7" r="0.6" fill="#b9aeb3" opacity="0.54"/><circle cx="176.0" cy="50.6" r="1.3" fill="#e6d9f0" opacity="0.93"/><circle cx="76.6" cy="96.4" r="0.6" fill="#a99fa6" opacity="0.81"/><circle cx="227.9" cy="124.9" r="0.4" fill="#a99fa6" opacity="0.87"/><circle cx="244.3" cy="114.3" r="1.3" fill="#ffffff" opacity="0.64"/><circle cx="165.1" cy="52.7" r="0.4" fill="#efe8ec" opacity="0.70"/><circle cx="94.9" cy="90.5" r="1.3" fill="#ffffff" opacity="0.31"/><circle cx="239.0" cy="146.0" r="0.8" fill="#ffffff" opacity="0.84"/><circle cx="184.0" cy="110.3" r="0.6" fill="#b9aeb3" opacity="0.59"/><circle cx="129.6" cy="62.2" r="0.6" fill="#ffffff" opacity="0.48"/><circle cx="151.3" cy="126.2" r="0.8" fill="#ffffff" opacity="0.38"/><circle cx="140.1" cy="67.8" r="1.3" fill="#efe8ec" opacity="0.86"/><circle cx="91.0" cy="124.5" r="1" fill="#efe8ec" opacity="0.92"/><circle cx="66.5" cy="132.5" r="1" fill="#d8c27a" opacity="0.85"/><circle cx="162.9" cy="101.4" r="0.4" fill="#a99fa6" opacity="0.52"/><circle cx="108.7" cy="93.6" r="1" fill="#d8c27a" opacity="0.82"/><circle cx="236.4" cy="156.0" r="1.3" fill="#ffffff" opacity="0.51"/><circle cx="90.9" cy="138.4" r="0.8" fill="#efe8ec" opacity="0.87"/><circle cx="189.0" cy="51.5" r="0.4" fill="#d8c27a" opacity="0.42"/><circle cx="124.6" cy="76.1" r="0.4" fill="#efe8ec" opacity="0.39"/><circle cx="247.2" cy="151.0" r="1" fill="#b9aeb3" opacity="0.33"/><circle cx="249.2" cy="176.5" r="0.4" fill="#ffffff" opacity="0.86"/><circle cx="181.0" cy="169.3" r="1.3" fill="#a99fa6" opacity="0.71"/><circle cx="216.2" cy="54.7" r="0.4" fill="#a99fa6" opacity="0.38"/><circle cx="65.6" cy="80.8" r="0.4" fill="#a99fa6" opacity="0.37"/><circle cx="129.0" cy="71.7" r="0.4" fill="#d8c27a" opacity="0.92"/><circle cx="238.0" cy="167.2" r="0.4" fill="#e6d9f0" opacity="0.68"/><circle cx="240.1" cy="107.2" r="1.3" fill="#efe8ec" opacity="0.88"/><circle cx="237.0" cy="125.1" r="0.8" fill="#efe8ec" opacity="0.78"/><circle cx="203.7" cy="87.3" r="1" fill="#d8c27a" opacity="0.75"/><circle cx="105.1" cy="100.3" r="1.3" fill="#b9aeb3" opacity="0.54"/><circle cx="232.4" cy="89.5" r="1" fill="#e6d9f0" opacity="0.83"/><circle cx="68.9" cy="93.4" r="0.6" fill="#d8c27a" opacity="0.65"/><circle cx="247.2" cy="101.5" r="0.8" fill="#efe8ec" opacity="0.86"/><circle cx="108.3" cy="122.4" r="1" fill="#a99fa6" opacity="0.49"/><circle cx="250.6" cy="88.4" r="0.4" fill="#efe8ec" opacity="0.66"/><circle cx="178.1" cy="95.2" r="0.4" fill="#d8c27a" opacity="0.55"/><circle cx="146.6" cy="145.6" r="0.4" fill="#d8c27a" opacity="0.45"/><circle cx="245.3" cy="146.0" r="0.6" fill="#e6d9f0" opacity="0.52"/><circle cx="130.0" cy="137.8" r="1.3" fill="#d8c27a" opacity="0.85"/><circle cx="219.0" cy="117.3" r="1" fill="#a99fa6" opacity="0.81"/><circle cx="197.6" cy="168.9" r="0.6" fill="#e6d9f0" opacity="0.87"/><circle cx="63.8" cy="149.5" r="1.3" fill="#ffffff" opacity="0.62"/><circle cx="245.9" cy="124.4" r="1" fill="#a99fa6" opacity="0.87"/><circle cx="178.4" cy="99.3" r="1" fill="#b9aeb3" opacity="0.60"/><circle cx="200.4" cy="88.1" r="1" fill="#d8c27a" opacity="0.66"/><circle cx="136.1" cy="91.9" r="1" fill="#e6d9f0" opacity="0.59"/><circle cx="98.0" cy="89.5" r="0.6" fill="#e6d9f0" opacity="0.67"/><circle cx="173.5" cy="61.4" r="0.8" fill="#a99fa6" opacity="0.93"/><circle cx="178.5" cy="81.5" r="0.8" fill="#efe8ec" opacity="0.93"/><circle cx="232.3" cy="174.3" r="0.4" fill="#ffffff" opacity="0.47"/><circle cx="233.2" cy="89.0" r="1.3" fill="#a99fa6" opacity="0.65"/><circle cx="252.7" cy="117.3" r="1.3" fill="#b9aeb3" opacity="0.75"/><circle cx="137.0" cy="96.5" r="1.3" fill="#b9aeb3" opacity="0.53"/><circle cx="243.1" cy="137.9" r="1.3" fill="#efe8ec" opacity="0.36"/><circle cx="134.1" cy="102.1" r="1.3" fill="#d8c27a" opacity="0.40"/><circle cx="98.8" cy="104.8" r="1" fill="#e6d9f0" opacity="0.80"/><circle cx="233.8" cy="126.4" r="1.3" fill="#b9aeb3" opacity="0.83"/><circle cx="95.4" cy="91.4" r="0.4" fill="#a99fa6" opacity="0.63"/><circle cx="84.0" cy="166.3" r="0.8" fill="#d8c27a" opacity="0.88"/><circle cx="143.0" cy="70.3" r="0.8" fill="#d8c27a" opacity="0.44"/><circle cx="232.7" cy="103.6" r="0.4" fill="#b9aeb3" opacity="0.67"/><circle cx="83.3" cy="124.1" r="0.4" fill="#b9aeb3" opacity="0.57"/><circle cx="212.7" cy="89.9" r="1.3" fill="#ffffff" opacity="0.90"/><circle cx="138.5" cy="62.8" r="0.4" fill="#b9aeb3" opacity="0.32"/><circle cx="96.3" cy="150.0" r="1.3" fill="#a99fa6" opacity="0.87"/><circle cx="233.2" cy="116.9" r="0.6" fill="#d8c27a" opacity="0.43"/><circle cx="177.3" cy="68.9" r="1.3" fill="#d8c27a" opacity="0.37"/><circle cx="82.0" cy="72.2" r="1.3" fill="#e6d9f0" opacity="0.84"/><circle cx="179.5" cy="154.9" r="0.4" fill="#b9aeb3" opacity="0.31"/><circle cx="209.4" cy="92.0" r="0.6" fill="#a99fa6" opacity="0.48"/><circle cx="69.2" cy="131.7" r="1.3" fill="#ffffff" opacity="0.53"/><circle cx="148.5" cy="100.1" r="0.4" fill="#efe8ec" opacity="0.88"/><circle cx="173.7" cy="174.7" r="1" fill="#ffffff" opacity="0.70"/><circle cx="110.4" cy="55.7" r="1.3" fill="#efe8ec" opacity="0.50"/><circle cx="233.8" cy="156.1" r="0.8" fill="#e6d9f0" opacity="0.69"/><circle cx="245.4" cy="114.4" r="0.4" fill="#efe8ec" opacity="0.74"/><circle cx="191.2" cy="126.0" r="1" fill="#a99fa6" opacity="0.56"/><circle cx="198.2" cy="52.9" r="0.6" fill="#ffffff" opacity="0.41"/><circle cx="131.1" cy="74.3" r="0.8" fill="#e6d9f0" opacity="0.66"/><circle cx="84.8" cy="119.4" r="1" fill="#a99fa6" opacity="0.56"/><circle cx="75.4" cy="66.0" r="0.8" fill="#d8c27a" opacity="0.46"/><circle cx="99.3" cy="86.9" r="0.6" fill="#e6d9f0" opacity="0.32"/><circle cx="189.2" cy="94.4" r="0.6" fill="#efe8ec" opacity="0.76"/><circle cx="80.6" cy="85.1" r="0.6" fill="#d8c27a" opacity="0.59"/><circle cx="221.9" cy="154.6" r="0.6" fill="#a99fa6" opacity="0.53"/><circle cx="200.3" cy="99.0" r="1.3" fill="#efe8ec" opacity="0.49"/><circle cx="153.4" cy="76.6" r="1" fill="#b9aeb3" opacity="0.39"/><circle cx="197.2" cy="83.9" r="1" fill="#d8c27a" opacity="0.94"/><circle cx="164.6" cy="102.5" r="1.3" fill="#efe8ec" opacity="0.38"/><circle cx="205.6" cy="138.1" r="0.4" fill="#d8c27a" opacity="0.85"/><circle cx="202.8" cy="149.4" r="0.4" fill="#b9aeb3" opacity="0.77"/><circle cx="90.6" cy="52.0" r="0.4" fill="#b9aeb3" opacity="0.42"/><circle cx="224.7" cy="91.7" r="0.4" fill="#ffffff" opacity="0.67"/><circle cx="131.7" cy="115.0" r="0.8" fill="#efe8ec" opacity="0.34"/><circle cx="122.1" cy="79.4" r="0.6" fill="#b9aeb3" opacity="0.56"/><circle cx="130.6" cy="159.8" r="1" fill="#b9aeb3" opacity="0.87"/><circle cx="226.6" cy="67.2" r="0.8" fill="#efe8ec" opacity="0.32"/><circle cx="192.1" cy="136.3" r="0.8" fill="#e6d9f0" opacity="0.32"/><circle cx="196.7" cy="110.1" r="1" fill="#a99fa6" opacity="0.89"/><circle cx="81.6" cy="87.9" r="0.8" fill="#d8c27a" opacity="0.78"/><circle cx="198.4" cy="55.3" r="0.4" fill="#d8c27a" opacity="0.41"/><circle cx="100.6" cy="89.4" r="1" fill="#b9aeb3" opacity="0.33"/><circle cx="122.1" cy="133.0" r="0.6" fill="#d8c27a" opacity="0.85"/><circle cx="171.3" cy="143.2" r="0.8" fill="#e6d9f0" opacity="0.74"/><circle cx="172.3" cy="171.6" r="0.4" fill="#b9aeb3" opacity="0.49"/><circle cx="71.2" cy="161.0" r="1.3" fill="#b9aeb3" opacity="0.33"/><circle cx="109.4" cy="64.5" r="0.8" fill="#efe8ec" opacity="0.81"/><circle cx="128.7" cy="168.8" r="1" fill="#b9aeb3" opacity="0.78"/><circle cx="252.6" cy="130.0" r="0.6" fill="#a99fa6" opacity="0.64"/><circle cx="129.3" cy="173.4" r="1" fill="#a99fa6" opacity="0.75"/><circle cx="203.3" cy="157.9" r="1" fill="#d8c27a" opacity="0.34"/><circle cx="195.7" cy="105.7" r="1.3" fill="#efe8ec" opacity="0.62"/><circle cx="99.0" cy="173.8" r="1.3" fill="#a99fa6" opacity="0.41"/><circle cx="94.1" cy="151.5" r="0.6" fill="#d8c27a" opacity="0.47"/><circle cx="246.1" cy="71.8" r="0.8" fill="#e6d9f0" opacity="0.36"/><circle cx="183.9" cy="67.8" r="1" fill="#b9aeb3" opacity="0.61"/><circle cx="197.1" cy="50.8" r="1" fill="#efe8ec" opacity="0.91"/><circle cx="129.8" cy="88.9" r="0.6" fill="#d8c27a" opacity="0.67"/><circle cx="126.4" cy="156.0" r="1.3" fill="#e6d9f0" opacity="0.79"/><circle cx="95.2" cy="136.6" r="1.3" fill="#e6d9f0" opacity="0.85"/><circle cx="140.2" cy="76.8" r="0.8" fill="#ffffff" opacity="0.53"/><circle cx="102.2" cy="57.8" r="0.8" fill="#a99fa6" opacity="0.43"/><circle cx="196.3" cy="108.2" r="0.4" fill="#efe8ec" opacity="0.51"/><circle cx="152.0" cy="97.2" r="0.6" fill="#d8c27a" opacity="0.35"/><circle cx="65.1" cy="179.0" r="1" fill="#ffffff" opacity="0.79"/><circle cx="126.0" cy="146.1" r="0.8" fill="#ffffff" opacity="0.72"/><circle cx="244.8" cy="113.5" r="1.3" fill="#a99fa6" opacity="0.31"/><circle cx="237.7" cy="133.8" r="1.3" fill="#b9aeb3" opacity="0.72"/><circle cx="110.8" cy="82.0" r="0.6" fill="#b9aeb3" opacity="0.32"/><circle cx="210.1" cy="159.1" r="0.8" fill="#a99fa6" opacity="0.42"/><circle cx="184.2" cy="159.9" r="0.6" fill="#ffffff" opacity="0.81"/><circle cx="220.8" cy="146.5" r="0.8" fill="#e6d9f0" opacity="0.42"/><circle cx="219.8" cy="91.6" r="0.8" fill="#efe8ec" opacity="0.66"/><circle cx="133.2" cy="158.1" r="0.6" fill="#ffffff" opacity="0.33"/><circle cx="170.7" cy="131.7" r="1" fill="#ffffff" opacity="0.91"/><circle cx="156.9" cy="114.9" r="0.6" fill="#a99fa6" opacity="0.69"/><circle cx="182.0" cy="68.4" r="0.6" fill="#efe8ec" opacity="0.39"/><circle cx="184.0" cy="102.2" r="0.4" fill="#e6d9f0" opacity="0.61"/><circle cx="104.5" cy="98.4" r="0.4" fill="#d8c27a" opacity="0.86"/><circle cx="212.5" cy="105.3" r="0.8" fill="#ffffff" opacity="0.73"/><circle cx="160.8" cy="104.8" r="0.8" fill="#ffffff" opacity="0.59"/><circle cx="189.6" cy="157.4" r="0.6" fill="#e6d9f0" opacity="0.49"/><circle cx="147.2" cy="123.2" r="0.8" fill="#d8c27a" opacity="0.43"/><circle cx="79.2" cy="92.1" r="1" fill="#e6d9f0" opacity="0.93"/><circle cx="235.7" cy="162.5" r="1" fill="#d8c27a" opacity="0.70"/><circle cx="217.1" cy="57.8" r="0.8" fill="#d8c27a" opacity="0.73"/><circle cx="170.4" cy="104.7" r="0.8" fill="#e6d9f0" opacity="0.73"/><circle cx="89.0" cy="162.5" r="1.3" fill="#b9aeb3" opacity="0.32"/><circle cx="98.9" cy="138.2" r="1" fill="#b9aeb3" opacity="0.36"/><circle cx="188.5" cy="98.4" r="1.3" fill="#e6d9f0" opacity="0.53"/><circle cx="108.6" cy="107.4" r="0.8" fill="#ffffff" opacity="0.45"/><circle cx="247.0" cy="76.4" r="0.4" fill="#efe8ec" opacity="0.86"/><circle cx="111.2" cy="62.3" r="1.3" fill="#b9aeb3" opacity="0.46"/><circle cx="156.0" cy="122.0" r="0.6" fill="#d8c27a" opacity="0.67"/><circle cx="84.5" cy="116.7" r="1.3" fill="#d8c27a" opacity="0.35"/><circle cx="140.5" cy="59.6" r="1" fill="#efe8ec" opacity="0.86"/><circle cx="167.6" cy="142.9" r="0.4" fill="#b9aeb3" opacity="0.94"/><circle cx="200.1" cy="63.3" r="1" fill="#d8c27a" opacity="0.41"/><circle cx="245.4" cy="123.2" r="0.4" fill="#efe8ec" opacity="0.54"/><circle cx="180.6" cy="102.6" r="0.4" fill="#a99fa6" opacity="0.33"/><circle cx="196.4" cy="174.2" r="1" fill="#a99fa6" opacity="0.38"/><circle cx="88.8" cy="168.1" r="0.4" fill="#d8c27a" opacity="0.94"/><circle cx="101.3" cy="64.9" r="0.8" fill="#efe8ec" opacity="0.54"/><circle cx="222.9" cy="154.5" r="0.4" fill="#a99fa6" opacity="0.38"/><circle cx="133.9" cy="145.8" r="0.8" fill="#b9aeb3" opacity="0.62"/><circle cx="218.1" cy="95.9" r="0.8" fill="#d8c27a" opacity="0.51"/><circle cx="177.6" cy="54.4" r="0.6" fill="#a99fa6" opacity="0.53"/><circle cx="194.8" cy="52.8" r="1.3" fill="#e6d9f0" opacity="0.37"/><circle cx="67.0" cy="64.4" r="0.8" fill="#efe8ec" opacity="0.40"/><circle cx="239.9" cy="163.6" r="1" fill="#efe8ec" opacity="0.68"/><circle cx="110.5" cy="179.6" r="0.8" fill="#e6d9f0" opacity="0.31"/><circle cx="128.0" cy="69.6" r="1.3" fill="#e6d9f0" opacity="0.87"/><circle cx="215.1" cy="54.6" r="0.6" fill="#d8c27a" opacity="0.83"/><circle cx="192.1" cy="101.0" r="1" fill="#efe8ec" opacity="0.75"/><circle cx="148.2" cy="79.8" r="1.3" fill="#d8c27a" opacity="0.35"/><circle cx="125.6" cy="78.1" r="0.6" fill="#d8c27a" opacity="0.71"/><circle cx="103.2" cy="156.5" r="1" fill="#a99fa6" opacity="0.68"/><circle cx="136.7" cy="96.0" r="0.4" fill="#a99fa6" opacity="0.68"/><circle cx="126.4" cy="52.7" r="1" fill="#d8c27a" opacity="0.33"/><circle cx="90.7" cy="137.2" r="0.8" fill="#e6d9f0" opacity="0.48"/><circle cx="158.0" cy="84.1" r="1.3" fill="#d8c27a" opacity="0.64"/><circle cx="244.8" cy="179.0" r="0.4" fill="#d8c27a" opacity="0.89"/><circle cx="81.1" cy="75.9" r="1" fill="#b9aeb3" opacity="0.67"/><circle cx="81.8" cy="152.9" r="0.6" fill="#efe8ec" opacity="0.74"/><circle cx="120.8" cy="149.2" r="0.8" fill="#d8c27a" opacity="0.85"/><circle cx="109.6" cy="163.5" r="1" fill="#a99fa6" opacity="0.34"/><circle cx="127.1" cy="92.0" r="1" fill="#d8c27a" opacity="0.54"/><circle cx="109.3" cy="80.5" r="0.8" fill="#efe8ec" opacity="0.39"/><circle cx="64.4" cy="163.2" r="1" fill="#e6d9f0" opacity="0.59"/><circle cx="171.1" cy="89.3" r="0.6" fill="#d8c27a" opacity="0.34"/><circle cx="120.3" cy="90.1" r="1.3" fill="#d8c27a" opacity="0.73"/><circle cx="246.5" cy="59.6" r="0.6" fill="#d8c27a" opacity="0.90"/><circle cx="174.1" cy="89.6" r="0.8" fill="#e6d9f0" opacity="0.53"/><circle cx="210.1" cy="105.7" r="0.4" fill="#e6d9f0" opacity="0.51"/><circle cx="96.3" cy="166.7" r="1.3" fill="#ffffff" opacity="0.79"/><circle cx="182.0" cy="80.8" r="0.4" fill="#efe8ec" opacity="0.33"/><circle cx="148.1" cy="166.1" r="0.8" fill="#d8c27a" opacity="0.72"/><circle cx="100.4" cy="145.4" r="0.6" fill="#d8c27a" opacity="0.33"/><circle cx="77.0" cy="156.1" r="1.3" fill="#a99fa6" opacity="0.77"/><circle cx="64.0" cy="85.2" r="0.4" fill="#b9aeb3" opacity="0.51"/><circle cx="68.2" cy="91.8" r="0.4" fill="#b9aeb3" opacity="0.62"/><circle cx="178.9" cy="154.0" r="0.6" fill="#ffffff" opacity="0.86"/><circle cx="214.3" cy="61.3" r="1.3" fill="#a99fa6" opacity="0.80"/><circle cx="250.7" cy="101.9" r="1" fill="#ffffff" opacity="0.32"/><circle cx="123.2" cy="135.0" r="0.8" fill="#ffffff" opacity="0.57"/><circle cx="197.9" cy="158.5" r="0.6" fill="#ffffff" opacity="0.31"/><circle cx="103.0" cy="118.8" r="0.4" fill="#a99fa6" opacity="0.83"/><circle cx="143.4" cy="120.0" r="1.3" fill="#d8c27a" opacity="0.40"/><circle cx="249.5" cy="124.7" r="0.6" fill="#b9aeb3" opacity="0.70"/><circle cx="217.6" cy="112.1" r="0.4" fill="#b9aeb3" opacity="0.50"/><circle cx="209.8" cy="177.1" r="1" fill="#d8c27a" opacity="0.48"/><circle cx="162.4" cy="172.3" r="0.6" fill="#a99fa6" opacity="0.31"/><circle cx="153.4" cy="135.2" r="0.8" fill="#efe8ec" opacity="0.94"/><circle cx="106.4" cy="148.4" r="0.4" fill="#ffffff" opacity="0.71"/><circle cx="86.2" cy="120.6" r="0.6" fill="#d8c27a" opacity="0.81"/><circle cx="112.2" cy="128.8" r="0.6" fill="#efe8ec" opacity="0.87"/><circle cx="225.6" cy="151.3" r="1.3" fill="#ffffff" opacity="0.53"/><circle cx="197.8" cy="107.4" r="1" fill="#efe8ec" opacity="0.71"/><circle cx="128.4" cy="154.1" r="1" fill="#efe8ec" opacity="0.51"/><circle cx="234.7" cy="64.0" r="0.4" fill="#ffffff" opacity="0.82"/><circle cx="236.6" cy="137.6" r="0.8" fill="#ffffff" opacity="0.45"/><circle cx="134.4" cy="167.9" r="1" fill="#b9aeb3" opacity="0.71"/><circle cx="105.6" cy="82.8" r="0.8" fill="#b9aeb3" opacity="0.58"/><circle cx="107.0" cy="76.4" r="1" fill="#b9aeb3" opacity="0.48"/><circle cx="230.1" cy="114.8" r="1.3" fill="#efe8ec" opacity="0.61"/><circle cx="240.4" cy="150.0" r="0.6" fill="#a99fa6" opacity="0.48"/><circle cx="126.0" cy="113.1" r="0.6" fill="#efe8ec" opacity="0.51"/><circle cx="178.9" cy="174.4" r="0.6" fill="#d8c27a" opacity="0.33"/><circle cx="211.6" cy="160.7" r="0.8" fill="#ffffff" opacity="0.81"/><circle cx="227.0" cy="73.7" r="0.6" fill="#a99fa6" opacity="0.75"/><circle cx="216.0" cy="69.8" r="0.4" fill="#efe8ec" opacity="0.89"/><circle cx="91.7" cy="145.7" r="0.4" fill="#efe8ec" opacity="0.60"/><circle cx="138.5" cy="103.8" r="1" fill="#a99fa6" opacity="0.94"/><circle cx="69.3" cy="80.5" r="0.4" fill="#ffffff" opacity="0.39"/><circle cx="176.1" cy="124.7" r="0.4" fill="#b9aeb3" opacity="0.31"/><circle cx="251.2" cy="91.1" r="0.4" fill="#ffffff" opacity="0.92"/><circle cx="247.4" cy="118.3" r="0.4" fill="#efe8ec" opacity="0.45"/><circle cx="165.7" cy="132.3" r="1.3" fill="#d8c27a" opacity="0.95"/><circle cx="163.7" cy="159.1" r="0.4" fill="#a99fa6" opacity="0.93"/><circle cx="225.1" cy="176.4" r="0.6" fill="#b9aeb3" opacity="0.35"/><circle cx="196.7" cy="52.0" r="0.8" fill="#ffffff" opacity="0.93"/><circle cx="100.3" cy="56.2" r="1.3" fill="#a99fa6" opacity="0.47"/><circle cx="124.9" cy="55.4" r="1" fill="#d8c27a" opacity="0.48"/><circle cx="125.8" cy="103.3" r="0.8" fill="#e6d9f0" opacity="0.57"/><circle cx="165.6" cy="99.8" r="0.6" fill="#e6d9f0" opacity="0.79"/><circle cx="230.5" cy="154.5" r="0.4" fill="#efe8ec" opacity="0.70"/><circle cx="239.0" cy="83.1" r="1.3" fill="#b9aeb3" opacity="0.55"/><circle cx="108.7" cy="75.8" r="0.4" fill="#ffffff" opacity="0.85"/><circle cx="212.0" cy="168.1" r="0.4" fill="#e6d9f0" opacity="0.75"/><circle cx="124.6" cy="134.0" r="1.3" fill="#b9aeb3" opacity="0.51"/><circle cx="247.6" cy="50.1" r="1" fill="#d8c27a" opacity="0.52"/><circle cx="166.8" cy="99.4" r="1" fill="#a99fa6" opacity="0.76"/><circle cx="137.8" cy="118.4" r="1.3" fill="#b9aeb3" opacity="0.74"/><circle cx="124.2" cy="131.8" r="1.3" fill="#b9aeb3" opacity="0.45"/><circle cx="179.4" cy="84.4" r="1" fill="#b9aeb3" opacity="0.53"/><circle cx="175.0" cy="124.2" r="0.6" fill="#ffffff" opacity="0.90"/><circle cx="163.5" cy="118.1" r="1.3" fill="#efe8ec" opacity="0.83"/><circle cx="108.3" cy="72.4" r="1" fill="#efe8ec" opacity="0.72"/><circle cx="220.2" cy="166.2" r="0.4" fill="#a99fa6" opacity="0.55"/><circle cx="221.1" cy="156.3" r="0.4" fill="#e6d9f0" opacity="0.40"/><circle cx="110.8" cy="63.4" r="0.8" fill="#b9aeb3" opacity="0.82"/><circle cx="162.1" cy="108.9" r="0.4" fill="#a99fa6" opacity="0.56"/><circle cx="252.4" cy="140.4" r="1" fill="#b9aeb3" opacity="0.61"/><circle cx="214.7" cy="148.6" r="0.6" fill="#ffffff" opacity="0.74"/><circle cx="132.7" cy="117.7" r="0.6" fill="#d8c27a" opacity="0.54"/><circle cx="127.6" cy="99.5" r="0.4" fill="#d8c27a" opacity="0.43"/><circle cx="171.4" cy="57.5" r="0.6" fill="#a99fa6" opacity="0.77"/><circle cx="115.2" cy="92.1" r="0.6" fill="#a99fa6" opacity="0.84"/><circle cx="80.4" cy="132.7" r="0.4" fill="#efe8ec" opacity="0.38"/><circle cx="245.1" cy="87.8" r="0.8" fill="#ffffff" opacity="0.77"/><circle cx="134.4" cy="55.4" r="0.8" fill="#e6d9f0" opacity="0.58"/><circle cx="178.4" cy="83.4" r="0.6" fill="#e6d9f0" opacity="0.85"/><circle cx="87.6" cy="130.4" r="1.3" fill="#a99fa6" opacity="0.34"/><circle cx="101.6" cy="161.8" r="0.4" fill="#e6d9f0" opacity="0.55"/><circle cx="162.9" cy="114.6" r="0.4" fill="#ffffff" opacity="0.69"/><circle cx="150.9" cy="110.1" r="1" fill="#e6d9f0" opacity="0.95"/><circle cx="96.5" cy="58.5" r="1" fill="#e6d9f0" opacity="0.39"/><circle cx="206.0" cy="51.2" r="0.6" fill="#b9aeb3" opacity="0.43"/><circle cx="165.9" cy="170.4" r="0.8" fill="#d8c27a" opacity="0.51"/><circle cx="136.6" cy="109.8" r="0.4" fill="#efe8ec" opacity="0.85"/><circle cx="171.5" cy="52.0" r="1" fill="#ffffff" opacity="0.85"/><circle cx="104.0" cy="109.1" r="0.6" fill="#b9aeb3" opacity="0.52"/><circle cx="227.0" cy="121.5" r="1" fill="#d8c27a" opacity="0.39"/><circle cx="140.3" cy="56.5" r="0.6" fill="#a99fa6" opacity="0.52"/><circle cx="161.5" cy="50.8" r="1.3" fill="#a99fa6" opacity="0.64"/><circle cx="79.5" cy="99.9" r="0.8" fill="#d8c27a" opacity="0.56"/><circle cx="231.3" cy="138.5" r="0.8" fill="#a99fa6" opacity="0.46"/><circle cx="135.2" cy="106.7" r="1.3" fill="#a99fa6" opacity="0.50"/><circle cx="88.0" cy="77.0" r="0.8" fill="#e6d9f0" opacity="0.73"/><circle cx="197.9" cy="68.4" r="0.8" fill="#efe8ec" opacity="0.60"/><circle cx="197.3" cy="136.3" r="0.8" fill="#ffffff" opacity="0.65"/><circle cx="140.7" cy="123.4" r="0.8" fill="#ffffff" opacity="0.48"/><circle cx="214.3" cy="87.9" r="0.6" fill="#d8c27a" opacity="0.70"/><circle cx="140.1" cy="144.6" r="0.6" fill="#efe8ec" opacity="0.34"/><circle cx="145.4" cy="133.1" r="0.4" fill="#efe8ec" opacity="0.86"/><circle cx="76.7" cy="127.5" r="0.6" fill="#ffffff" opacity="0.90"/><circle cx="169.6" cy="154.1" r="1" fill="#efe8ec" opacity="0.74"/><circle cx="191.2" cy="88.3" r="0.6" fill="#d8c27a" opacity="0.84"/><circle cx="90.7" cy="169.3" r="0.6" fill="#d8c27a" opacity="0.37"/><circle cx="81.1" cy="152.0" r="0.4" fill="#e6d9f0" opacity="0.45"/><circle cx="221.4" cy="141.8" r="1" fill="#b9aeb3" opacity="0.58"/><circle cx="228.0" cy="170.1" r="0.6" fill="#ffffff" opacity="0.40"/><circle cx="147.8" cy="148.6" r="1.3" fill="#a99fa6" opacity="0.76"/><circle cx="199.7" cy="90.2" r="0.8" fill="#a99fa6" opacity="0.66"/><circle cx="103.8" cy="172.9" r="0.6" fill="#e6d9f0" opacity="0.93"/><circle cx="125.2" cy="70.3" r="0.8" fill="#efe8ec" opacity="0.73"/><circle cx="194.9" cy="75.8" r="0.6" fill="#b9aeb3" opacity="0.42"/><circle cx="126.3" cy="102.2" r="0.4" fill="#a99fa6" opacity="0.38"/><circle cx="238.4" cy="179.5" r="1.3" fill="#d8c27a" opacity="0.35"/><circle cx="156.1" cy="52.3" r="1" fill="#ffffff" opacity="0.43"/><circle cx="116.2" cy="89.4" r="1.3" fill="#d8c27a" opacity="0.79"/><circle cx="101.3" cy="111.2" r="0.6" fill="#d8c27a" opacity="0.90"/><circle cx="69.2" cy="127.8" r="0.4" fill="#a99fa6" opacity="0.43"/><circle cx="91.9" cy="89.0" r="0.6" fill="#a99fa6" opacity="0.53"/><circle cx="154.4" cy="92.8" r="0.8" fill="#efe8ec" opacity="0.37"/><circle cx="221.1" cy="155.2" r="1.3" fill="#e6d9f0" opacity="0.36"/><circle cx="167.8" cy="152.4" r="1.3" fill="#e6d9f0" opacity="0.60"/><circle cx="69.4" cy="116.7" r="0.4" fill="#e6d9f0" opacity="0.72"/><circle cx="88.1" cy="125.1" r="0.8" fill="#ffffff" opacity="0.54"/><circle cx="189.0" cy="71.3" r="0.6" fill="#b9aeb3" opacity="0.91"/><circle cx="126.0" cy="159.5" r="1" fill="#a99fa6" opacity="0.40"/><circle cx="80.9" cy="164.3" r="0.4" fill="#efe8ec" opacity="0.62"/><circle cx="164.8" cy="65.3" r="1" fill="#efe8ec" opacity="0.41"/><circle cx="164.7" cy="115.9" r="0.8" fill="#efe8ec" opacity="0.48"/><circle cx="168.5" cy="178.4" r="0.6" fill="#b9aeb3" opacity="0.87"/><circle cx="158.3" cy="165.8" r="0.4" fill="#ffffff" opacity="0.91"/><circle cx="155.8" cy="152.8" r="1.3" fill="#efe8ec" opacity="0.75"/><circle cx="106.6" cy="147.5" r="0.6" fill="#a99fa6" opacity="0.95"/><circle cx="143.6" cy="131.2" r="0.4" fill="#a99fa6" opacity="0.67"/><circle cx="85.9" cy="136.3" r="0.6" fill="#efe8ec" opacity="0.46"/><circle cx="210.2" cy="116.7" r="0.4" fill="#efe8ec" opacity="0.35"/><circle cx="127.1" cy="62.7" r="0.6" fill="#d8c27a" opacity="0.80"/><circle cx="96.2" cy="89.5" r="0.4" fill="#e6d9f0" opacity="0.68"/><circle cx="97.7" cy="91.3" r="1" fill="#e6d9f0" opacity="0.32"/><circle cx="212.8" cy="69.2" r="1.3" fill="#b9aeb3" opacity="0.41"/><circle cx="214.6" cy="150.1" r="0.6" fill="#efe8ec" opacity="0.90"/><circle cx="193.3" cy="142.1" r="0.4" fill="#ffffff" opacity="0.81"/><circle cx="154.1" cy="114.7" r="0.8" fill="#ffffff" opacity="0.79"/><circle cx="183.9" cy="75.9" r="0.4" fill="#a99fa6" opacity="0.81"/><circle cx="80.6" cy="143.3" r="0.8" fill="#d8c27a" opacity="0.41"/><circle cx="246.5" cy="137.5" r="1" fill="#efe8ec" opacity="0.47"/><circle cx="194.8" cy="89.4" r="0.4" fill="#b9aeb3" opacity="0.60"/><circle cx="212.8" cy="138.4" r="0.6" fill="#e6d9f0" opacity="0.55"/><circle cx="184.6" cy="171.9" r="1.3" fill="#a99fa6" opacity="0.79"/><circle cx="175.8" cy="135.2" r="0.4" fill="#ffffff" opacity="0.93"/><circle cx="212.6" cy="82.8" r="0.6" fill="#efe8ec" opacity="0.43"/><circle cx="150.0" cy="80.8" r="1" fill="#d8c27a" opacity="0.89"/><circle cx="193.2" cy="142.4" r="1" fill="#b9aeb3" opacity="0.81"/><circle cx="213.8" cy="138.8" r="0.8" fill="#e6d9f0" opacity="0.56"/><circle cx="79.5" cy="134.8" r="0.8" fill="#b9aeb3" opacity="0.69"/><circle cx="221.9" cy="153.1" r="0.4" fill="#a99fa6" opacity="0.62"/><circle cx="66.1" cy="64.4" r="1" fill="#e6d9f0" opacity="0.57"/><circle cx="119.9" cy="69.0" r="1.3" fill="#efe8ec" opacity="0.35"/><circle cx="137.8" cy="110.6" r="0.4" fill="#a99fa6" opacity="0.52"/><circle cx="251.6" cy="74.3" r="1" fill="#e6d9f0" opacity="0.73"/><circle cx="216.4" cy="65.7" r="0.4" fill="#e6d9f0" opacity="0.83"/><circle cx="98.0" cy="85.3" r="0.6" fill="#a99fa6" opacity="0.41"/><circle cx="129.8" cy="156.1" r="1" fill="#a99fa6" opacity="0.62"/><circle cx="244.6" cy="115.9" r="1.3" fill="#efe8ec" opacity="0.86"/><circle cx="247.0" cy="100.8" r="0.4" fill="#ffffff" opacity="0.85"/><circle cx="82.7" cy="82.0" r="1.3" fill="#b9aeb3" opacity="0.46"/><circle cx="129.9" cy="63.1" r="1.3" fill="#b9aeb3" opacity="0.86"/><circle cx="160.6" cy="99.0" r="0.8" fill="#b9aeb3" opacity="0.57"/><circle cx="160.7" cy="93.0" r="0.8" fill="#a99fa6" opacity="0.54"/><circle cx="188.6" cy="132.2" r="1" fill="#d8c27a" opacity="0.83"/><circle cx="74.3" cy="135.1" r="1" fill="#a99fa6" opacity="0.75"/><circle cx="66.4" cy="163.8" r="0.4" fill="#d8c27a" opacity="0.55"/><circle cx="122.1" cy="116.6" r="0.6" fill="#b9aeb3" opacity="0.69"/><circle cx="150.2" cy="173.3" r="1" fill="#efe8ec" opacity="0.30"/><circle cx="240.9" cy="85.3" r="0.6" fill="#d8c27a" opacity="0.90"/><circle cx="159.5" cy="179.7" r="0.6" fill="#b9aeb3" opacity="0.68"/><circle cx="249.6" cy="131.5" r="0.6" fill="#a99fa6" opacity="0.80"/><path d="M211.2 62.4L212.1 65.4L215.0 66.2L212.1 67.0L211.2 69.9L210.4 67.0L207.5 66.2L210.4 65.4Z" fill="#fff"/><path d="M86.4 79.5L87.3 82.8L90.6 83.7L87.3 84.6L86.4 88.0L85.4 84.6L82.1 83.7L85.4 82.8Z" fill="#fff"/><path d="M123.8 155.0L124.7 158.1L127.8 159.0L124.7 159.9L123.8 163.0L122.9 159.9L119.8 159.0L122.9 158.1Z" fill="#fff"/><path d="M86.1 137.1L86.8 139.8L89.5 140.5L86.8 141.3L86.1 143.9L85.3 141.3L82.6 140.5L85.3 139.8Z" fill="#fff"/><path d="M108.2 66.8L109.0 69.4L111.6 70.2L109.0 70.9L108.2 73.5L107.5 70.9L104.8 70.2L107.5 69.4Z" fill="#fff"/><path d="M162.7 138.3L163.6 141.3L166.6 142.2L163.6 143.1L162.7 146.1L161.8 143.1L158.8 142.2L161.8 141.3Z" fill="#fff"/><path d="M97.1 91.6L98.0 94.8L101.1 95.7L98.0 96.6L97.1 99.8L96.2 96.6L93.0 95.7L96.2 94.8Z" fill="#fff"/><path d="M94.1 64.9L95.0 67.8L97.9 68.7L95.0 69.5L94.1 72.5L93.3 69.5L90.3 68.7L93.3 67.8Z" fill="#fff"/><path d="M219.4 99.5L220.5 103.3L224.2 104.3L220.5 105.4L219.4 109.1L218.3 105.4L214.6 104.3L218.3 103.3Z" fill="#fff"/><path d="M136.1 164.6L136.9 167.5L139.8 168.3L136.9 169.1L136.1 172.0L135.3 169.1L132.5 168.3L135.3 167.5Z" fill="#fff"/></g></svg><div><h1>Lo</h1>
+  <p class="age" id="age">Geboren 29 november 2026</p></div></div>
+  <div class="since">
+    <div><b id="sFeed">–</b><span>sinds laatste voeding</span></div>
+    <div><b id="sDiaper">–</b><span>sinds laatste luier</span></div>
+    <div id="sNext" hidden><b id="sNextB"></b><span id="sNextS">volgende afspraak</span></div>
+  </div>
+</div></header>
+
+<main>
+<div id="vitAlert" role="alert"></div>
+<section class="view on" id="v-vandaag">
+  <h2 style="visibility:hidden;margin:0;height:0">Vastleggen</h2>
+  <div class="quick" id="quick"></div>
+  <div class="vits" id="vits"></div>
+  <div id="goal"></div>
+  <div class="daynav tday"><button type="button" id="tPrev" aria-label="Vorige dag">‹</button><h2 id="tLabel">Vandaag</h2><button type="button" id="tNext" aria-label="Volgende dag">›</button></div>
+  <button type="button" class="btn alt" id="tBack" hidden style="width:100%;margin-bottom:10px">Terug naar vandaag</button>
+  <div class="sum" id="sumToday"></div>
+  <ul class="tl" id="tlToday" style="margin-top:10px"></ul>
+</section>
+
+<section class="view" id="v-dagen">
+  <h2>Historie</h2>
+  <div class="calnav"><button type="button" id="cPrev" aria-label="Vorige maand">‹</button><b id="cLabel"></b><button type="button" id="cNext" aria-label="Volgende maand">›</button></div>
+  <div class="cal" id="cal"></div>
+  <h2 id="dLabel">Per dag</h2>
+  <div class="daynav"><button type="button" id="dPrev" aria-label="Vorige dag">‹</button><input type="date" id="dPick" aria-label="Kies dag"><button type="button" id="dNext" aria-label="Volgende dag">›</button></div>
+  <div class="sum" id="sumDay" style="margin-top:10px"></div>
+  <ul class="tl" id="tlDay" style="margin-top:10px"></ul>
+  <h2>Afgelopen 7 dagen</h2>
+  <div class="bars" id="week"></div>
+  <h2>Eerder bijgehouden</h2>
+  <div id="imp"><p class="empty">Nog niets overgezet uit andere apps.</p></div>
+</section>
+
+<section class="view" id="v-groei">
+  <h2 id="growTitle">Groei</h2>
+  <div class="stats" id="gStats"></div>
+  <svg id="chart" role="img" aria-label="Gewichtsverloop"></svg>
+  <div class="acts"><button class="btn" type="button" id="addCB">Bezoek consultatiebureau</button><button class="btn alt" type="button" id="addM">Meting</button></div>
+  <h2>Afspraken</h2>
+  <div id="afList"></div>
+  <button class="btn alt" type="button" id="addAf">Afspraak toevoegen</button>
+  <h2>Bezoeken consultatiebureau</h2>
+  <div id="cbList"></div>
+  <h2>Alle metingen</h2>
+  <div class="scroll"><table><thead><tr><th>Datum</th><th>Gewicht</th><th>Lengte</th><th>Waar</th></tr></thead><tbody id="mTable"></tbody></table></div>
+  <h2>Gegevens van Lo</h2>
+  <div class="set two" id="setForm">
+    <label class="f"><span>Geboortedatum</span><input type="date" id="sBirth"></label>
+    <label class="f"><span>Uitgerekende datum</span><input type="date" id="sDue"></label>
+    <label class="f"><span>Geboortegewicht (gram)</span><input type="number" inputmode="numeric" id="sBW"></label>
+    <label class="f"><span>Geboortelengte (cm)</span><input type="number" inputmode="decimal" step="0.1" id="sBL"></label>
+    <label class="f"><span>Vitamine D (druppels)</span><input type="number" inputmode="numeric" id="sVD"></label>
+    <label class="f"><span>Vitamine K (druppels)</span><input type="number" inputmode="numeric" id="sVK"></label>
+    <label class="f"><span>Rekengewicht voor voeding (gram)</span><input type="number" inputmode="numeric" id="sRW"></label>
+    <label class="f"><span>Voeding per kilo per dag (ml)</span><input type="number" inputmode="numeric" id="sMK"></label>
+  </div>
+  <button class="btn alt" type="button" id="saveSet">Gegevens opslaan</button>
+  <p class="note">Alles wat jullie hier invullen wordt gedeeld tussen jullie telefoons.</p>
+  <h2>Back-up</h2>
+  <div class="acts"><button class="btn alt" type="button" id="expBtn">Back-up downloaden</button><label class="btn alt" style="display:inline-flex;align-items:center">Back-up terugzetten<input type="file" id="impFile" accept=".json,application/json" hidden></label></div>
+  <p class="note" id="impMsg"></p>
+  <p class="note">Ingelogd als <span id="meMail"></span> · <button type="button" class="btn del" id="logout">Uitloggen</button></p>
+</section>
+</main>
+
+<nav>
+  <button type="button" data-v="vandaag" class="on">Vandaag</button>
+  <button type="button" data-v="dagen">Historie</button>
+  <button type="button" data-v="groei">Groei</button>
+</nav>
+
+<dialog id="dlg"><form id="dForm" method="dialog"></form></dialog>
+<div id="toast"><span id="tMsg"></span><button type="button" id="tUndo">Ongedaan maken</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pday=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const MON=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
+const nice=s=>{const d=pday(s);return d.getDate()+' '+MON[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')};
+const WD=['zo','ma','di','wo','do','vr','za'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+const ICON={
+borst:'<path d="M12 4c-5 0-8 4-8 9s4 7 8 7 8-2 8-7-3-9-8-9z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="2.2" fill="currentColor"/>',
+fles:'<path d="M9 3h6M10 3v3l-2 3v11a1 1 0 001 1h6a1 1 0 001-1V9l-2-3V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 13h8" stroke="currentColor" stroke-width="2"/>',
+kolf:'<path d="M5 6a7 5 0 0114 0l-5 4v3h2v8H8v-8h2v-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+luier:'<path d="M3 6h18v4c0 5-4 9-9 9s-9-4-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 10h4M17 10h4" stroke="currentColor" stroke-width="2"/>',
+bad:'<path d="M3 12h18v2a5 5 0 01-5 5H8a5 5 0 01-5-5zM6 12V6a2 2 0 014 0" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="6" r="1.3" fill="currentColor"/><circle cx="17" cy="8.5" r="1.1" fill="currentColor"/>',
+noot:'<path d="M5 4h10l4 4v12H5z M8 11h8M8 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+spraak:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+};
+const T={
+borst:{l:'Borstvoeding',c:'var(--pink)'},
+fles:{l:'Fles',c:'var(--peach)'},
+kolf:{l:'Kolven',c:'var(--teal)'},
+luier:{l:'Luier',c:'var(--yel)'},
+bad:{l:'Badje',c:'var(--blue)'},
+noot:{l:'Notitie',c:'var(--mut)'},
+vitD:{l:'Vitamine D',c:'var(--plum)'},
+vitK:{l:'Vitamine K',c:'var(--plum)'}
+};
+const FIELDS={
+borst:[{k:'kant',l:'Kant',seg:['Links','Rechts','Beide']},{k:'min',l:'Duur (minuten)',num:1}],
+fles:[{k:'ml',l:'Hoeveelheid (ml)',num:1,big:1},{k:'inhoud',l:'Wat',seg:['Moedermelk','Kunstvoeding']}],
+kolf:[{two:[{k:'l',l:'Links (ml)',num:1},{k:'r',l:'Rechts (ml)',num:1}]},{k:'ml',l:'Of totaal (ml)',num:1},{k:'min',l:'Duur (minuten)',num:1}],
+luier:[{k:'soort',l:'Wat zat erin',seg:['Plas','Poep','Plas + poep','Droog']},{k:'maat',l:'Hoeveelheid',seg:['Klein','Medium','Groot']},{k:'note',l:'Opmerking (kleur, dikte)',text:1}],
+bad:[{k:'soort',l:'Soort',seg:['Badje','Douche','Emmerbad']},{k:'note',l:'Opmerking',text:1}],
+noot:[{k:'note',l:'Notitie',area:1}],
+vitD:[{k:'dr',l:'Druppels',num:1}],
+vitK:[{k:'dr',l:'Druppels',num:1}]
+};
+
+let db=null,user=null,me=null,canWrite=true,names={};
+let S={geboorte:'2026-11-29',uitgerekend:'2026-12-25',geboortegewicht:null,geboortelengte:null,vitD:4,vitK:3,mlPerKg:150,rekengewicht:null,rekendatum:null};
+const months={};       // key -> {ev:Map, ready:bool}
+let metingen=[];
+let selDay=dkey(new Date());
+let lastSaved=null;
+let imports=[],impF={},impL={},afspraken=[];
+
+/* ---------- helpers ---------- */
+const allEv=()=>{const a=[];for(const k in months)for(const e of months[k].ev.values())a.push(e);return a};
+const dayEv=dk=>allEv().filter(e=>dkey(new Date(e.t))===dk).sort((a,b)=>b.t-a.t);
+const mk=t=>dkey(new Date(t)).slice(0,7);
+const ago=t=>{if(!t)return'–';const m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<60)return m+' min';const h=Math.floor(m/60);return h+'u '+pad(m%60)+'m'};
+const who=id=>id&&names[id]?names[id]:'';
+const wie=e=>e.door||who(e.by);
+const PEOPLE=['Jochem','Vera'];
+const myName=()=>{try{const v=localStorage.getItem('lo-door');if(v)return v}catch(x){}const n=who(me);return PEOPLE.includes(n)?n:''};
+const kolfMl=e=>(+e.l||0)+(+e.r||0)||(+e.ml||0);
+function desc(e){
+  const p=[];
+  if(e.type==='borst'){if(e.kant)p.push(e.kant);if(e.min)p.push(e.min+' min')}
+  if(e.type==='fles'){if(e.ml)p.push(e.ml+' ml');if(e.inhoud)p.push(e.inhoud.toLowerCase())}
+  if(e.type==='kolf'){const m=kolfMl(e);if(m)p.push(m+' ml');if(e.l||e.r)p.push(`L ${e.l||0} · R ${e.r||0}`);if(e.min)p.push(e.min+' min')}
+  if(e.type==='luier'){if(e.soort)p.push(e.soort.toLowerCase());if(e.maat)p.push(e.maat.toLowerCase())}
+  if(e.type==='bad'&&e.soort)return e.soort+(e.note?' · '+e.note:'');
+  if(e.type==='vitD'||e.type==='vitK')p.push((e.dr||'')+' druppels');
+  if(e.note&&e.type!=='bad')p.push(e.note);
+  return p.join(' · ');
+}
+function summary(list,dk){
+  const c=t=>list.filter(e=>e.type===t);
+  const lu=c('luier');
+  return{
+    voed:[...c('borst'),...c('fles')].map(e=>e.t).sort((x,y)=>x-y).filter((t,i,a)=>i===0||t-a[i-1]>20*60000).length,
+    ml:c('fles').reduce((s,e)=>s+(+e.ml||0),0),
+    mm:c('fles').filter(e=>e.inhoud!=='Kunstvoeding').reduce((s,e)=>s+(+e.ml||0),0),
+    kv:c('fles').filter(e=>e.inhoud==='Kunstvoeding').reduce((s,e)=>s+(+e.ml||0),0),
+    kolf:c('kolf').reduce((s,e)=>s+kolfMl(e),0),
+    plas:lu.filter(e=>/Plas/.test(e.soort||'')).length,
+    poep:lu.filter(e=>/oep/.test(e.soort||'')).length,
+    luier:lu.length,
+    ...((c('borst').length+c('fles').length)===0&&dk&&impF[dk]!=null?{voed:impF[dk],est:true}:{}),
+    ...(lu.length===0&&dk&&impL[dk]!=null?{luier:impL[dk],estL:true}:{})
+  };
+}
+function sumHTML(s){
+  return [[(s.est?'≈':'')+s.voed,s.est?'flessen (oude app)':'voedingen'],[s.ml+' ml',`fles: ${s.mm} moedermelk, ${s.kv} kunstvoeding`],s.estL?['≈'+s.luier,'luiers (oude app)']:[s.plas+' / '+s.poep,'plas / poep'],[s.kolf+' ml','gekolfd']]
+   .map(([b,l])=>`<div><b>${esc(b)}</b><span>${l}</span></div>`).join('');
+}
+function tlHTML(list){
+  if(!list.length)return '<li class="empty" style="cursor:default">Nog niets vastgelegd.</li>';
+  return list.map(e=>{const w='';return `<li data-id="${esc(e.id)}" data-m="${esc(mk(e.t))}"><span class="tm">${hm(e.t)}</span><span class="dot" style="background:${T[e.type]?.c||'var(--mut)'}"></span><span class="tx">${esc(T[e.type]?.l||e.type)}<small>${esc(desc(e))}${w?' · '+esc(w):''}</small></span></li>`}).join('');
+}
+
+/* ---------- render ---------- */
+function renderHeader(){
+  const b=pday(S.geboorte||'2026-11-29'),now=new Date(),td=pday(dkey(now));
+  const days=Math.round((td-b)/864e5);
+  let s=`${days} ${days===1?'dag':'dagen'} oud`;
+  if(S.uitgerekend){
+    const due=pday(S.uitgerekend),toDue=Math.round((due-td)/864e5);
+    const ga=280-Math.round((due-b)/864e5);
+    s+=` · geboren bij ${Math.floor(ga/7)}+${ga%7} weken`;
+    if(toDue>0)s+=` · nog ${toDue} ${toDue===1?'dag':'dagen'} tot de uitgerekende datum`;
+    else{const c=-toDue;s+=` · gecorrigeerd ${c<14?c+' dagen':Math.floor(c/7)+' weken'}`}
+  }
+  $('age').textContent=s;
+  const all=allEv();
+  const f=all.filter(e=>e.type==='borst'||e.type==='fles').sort((a,b)=>b.t-a.t)[0];
+  const l=all.filter(e=>e.type==='luier').sort((a,b)=>b.t-a.t)[0];
+  $('sFeed').textContent=f?ago(f.t):'–';
+  $('sDiaper').textContent=l?ago(l.t):'–';
+}
+function dayLabel(dk){const t=dkey(new Date());if(dk===t)return'Vandaag';const y=new Date();y.setDate(y.getDate()-1);if(dk===dkey(y))return'Gisteren';const d=pday(dk);return WD[d.getDay()]+' '+nice(dk)}
+let tDay=null;
+function renderToday(){
+  const today=dkey(new Date());if(tDay&&tDay>=today)tDay=null;
+  const dk=tDay||today;ensureMonth(dk.slice(0,7));
+  const shown=dayEv(dk),list=dayEv(today);
+  $('tLabel').textContent=dayLabel(dk);$('tNext').disabled=!tDay;$('tBack').hidden=!tDay;
+  $('sumToday').innerHTML=sumHTML(summary(shown,tDay?dk:undefined));
+  $('tlToday').innerHTML=tlHTML(shown);
+  renderAlert();renderGoal();
+  $('vits').innerHTML=['vitD','vitK'].map(t=>{
+    const e=list.find(x=>x.type===t);const dr=t==='vitD'?S.vitD:S.vitK;
+    return `<button type="button" class="vit${e?' on':''}" data-vit="${t}"><b>${T[t].l} · ${esc(dr)} druppels</b><span>${e?'Gegeven om '+hm(e.t):'Nog niet gegeven, tik om af te vinken'}</span></button>`}).join('');
+}
+function goalInfo(){
+  const ms=metingen.filter(m=>m.g&&m.datum).sort((a,b)=>a.datum<b.datum?-1:1).pop();
+  let w=null;
+  if(ms)w={g:+ms.g,d:ms.datum,src:'gemeten op '+nice(ms.datum)};
+  if(S.rekengewicht&&(!w||(S.rekendatum||'')>=w.d))w={g:+S.rekengewicht,d:S.rekendatum,src:'aangenomen gewicht'};
+  if(!w)return null;
+  const per=+S.mlPerKg||150,day=Math.round(w.g/1000*per);
+  const t0=pday(dkey(new Date()));const fs=[];
+  for(let i=1;i<=7&&fs.length<3;i++){const d=new Date(t0);d.setDate(d.getDate()-i);const v=summary(dayEv(dkey(d)),dkey(d)).voed;if(v)fs.push(v)}
+  const feeds=fs.length?Math.round(fs.reduce((a,b)=>a+b,0)/fs.length):10;
+  return{w,per,day,feeds,perFeed:Math.round(day/feeds/5)*5,feedsGuess:!fs.length};
+}
+function renderGoal(){
+  const g=goalInfo(),el=$('goal');
+  if(!g){el.innerHTML='';return}
+  const now=new Date(),s=summary(dayEv(dkey(now)));
+  const frac=(now.getHours()*60+now.getMinutes())/1440,exp=Math.round(g.day*frac);
+  const pct=Math.min(100,s.ml/g.day*100);
+  const st=s.ml>=exp-30?'Lo ligt op schema':'Lo loopt iets achter';
+  el.innerHTML=`<div class="goal"><h3>${st}: ${s.ml} van ${g.day} ml</h3>
+  <div class="gbar" aria-hidden="true"><i style="width:${pct}%"></i><b style="left:${frac*100}%"></b></div>
+  <p>Rond dit tijdstip hoort er ongeveer ${exp} ml in te zitten (streepje). Doel: ${g.per} ml per kilo × ${(g.w.g/1000).toFixed(2).replace('.',',')} kg (${esc(g.w.src)}). Bij ${g.feeds} voedingen per dag${g.feedsGuess?' (aangenomen)':''} is dat zo'n ${g.perFeed} ml per voeding.</p>
+  <p class="note">Telt alleen de flessen (moedermelk en kunstvoeding).</p></div>`;
+}
+function renderAlert(){
+  const now=new Date(),h=now.getHours(),list=dayEv(dkey(now));
+  const miss=['vitD','vitK'].filter(t=>!list.some(e=>e.type===t));
+  const on=h>=19&&h<22&&miss.length>0&&!!db;
+  const el=$('vitAlert');el.classList.toggle('on',on);
+  document.title=(on?'(!) ':'')+"Lo's logboek";
+  if(!on){el.innerHTML='';return}
+  const key=miss.join();if(el.dataset.k===key)return;el.dataset.k=key;
+  el.innerHTML=`<p>Lo heeft vandaag nog geen ${miss.map(t=>T[t].l.toLowerCase()).join(' en ')} gehad.</p>`+miss.map(t=>`<button type="button" data-vit="${t}">${T[t].l} gegeven</button>`).join('');
+}
+let calM=dkey(new Date()).slice(0,7);
+function renderCal(){
+  const [y,m]=calM.split('-').map(Number);ensureMonth(calM);
+  $('cLabel').textContent=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][m-1]+' '+y;
+  const first=new Date(y,m-1,1),n=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7,today=dkey(new Date());
+  $('cNext').disabled=calM>=today.slice(0,7);$('cPrev').disabled=calM<=(S.geboorte||'2026-11').slice(0,7);
+  let h=['ma','di','wo','do','vr','za','zo'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(off);
+  for(let d=1;d<=n;d++){const dk=`${y}-${pad(m)}-${pad(d)}`;const fut=dk>today,pre=S.geboorte&&dk<S.geboorte;
+    const s=summary(dayEv(dk),dk);const has=s.voed||s.luier||s.ml;
+    h+=`<button type="button" data-d="${dk}" class="${has?'has ':''}${dk===selDay?'sel ':''}${dk===today?'td':''}"${fut||pre?' disabled':''}><b>${d}</b>${has?`<small>${s.est?'≈':''}${s.voed}× ${s.ml?s.ml+'ml':''}</small><small>${s.estL?'≈':''}${s.luier} luier</small>`:''}</button>`}
+  $('cal').innerHTML=h;
+}
+function renderDay(){
+  $('dPick').value=selDay;$('dLabel').textContent=dayLabel(selDay);renderCal();
+  const d=pday(selDay);ensureMonth(dkey(d).slice(0,7));
+  const list=dayEv(selDay);
+  $('sumDay').innerHTML=sumHTML(summary(list,selDay));
+  $('tlDay').innerHTML=tlHTML(list);
+  const vd=list.some(e=>e.type==='vitD'),vk=list.some(e=>e.type==='vitK');
+  const bad=list.filter(e=>e.type==='bad').length;
+  $('tlDay').insertAdjacentHTML('beforeend',`<li class="empty" style="cursor:default">Vitamine D ${vd?'gegeven':'niet gegeven'} · vitamine K ${vk?'gegeven':'niet gegeven'}${bad?' · '+bad+'× gebadderd':''}</li>`);
+  if(impL[selDay]!=null)$('tlDay').insertAdjacentHTML('beforeend',`<li class="empty" style="cursor:default">Uit de vorige app: ongeveer ${esc(impL[selDay])} luiers (afgelezen uit de grafiek).</li>`);
+  if(impF[selDay]!=null)$('tlDay').insertAdjacentHTML('beforeend',`<li class="empty" style="cursor:default">Uit de vorige app: ongeveer ${esc(impF[selDay])} flessen (afgelezen uit de grafiek, losse voedingen en ml per dag zijn niet bekend).</li>`);
+  renderImp();
+  // week
+  const days=[];const t0=pday(dkey(new Date()));
+  for(let i=6;i>=0;i--){const d=new Date(t0);d.setDate(d.getDate()-i);days.push(dkey(d))}
+  const rows=days.map(dk=>({dk,s:summary(dayEv(dk),dk)}));
+  const fleswk=()=>{const g=goalInfo();if(!g)return'';const mx=Math.max(g.day,...rows.map(r=>r.s.ml))*1.05;
+    return `<p class="leg">Fles totaal t.o.v. doel (${g.day} ml, streepje)</p>`+rows.map(r=>{const d=pday(r.dk);const ok=r.s.ml>=g.day*.9;return `<div class="row"><span>${WD[d.getDay()]} ${d.getDate()}</span><div class="tr"><div class="f" style="width:${r.s.ml/mx*100}%;background:${ok?'var(--teal)':'var(--peach)'}"></div><span class="mk" style="left:${g.day/mx*100}%"></span></div><span class="v">${r.s.ml}</span></div>`}).join('')+'<p class="note">Dagen uit de oude app hebben geen ml per dag, die staan op 0.</p>'};
+  const block=(lab,key,col,unit='')=>{const mx=Math.max(1,...rows.map(r=>r.s[key]));
+    return `<p class="leg">${lab}</p>`+rows.map(r=>{const d=pday(r.dk);return `<div class="row"><span>${WD[d.getDay()]} ${d.getDate()}</span><div class="tr"><div class="f" style="width:${r.s[key]/mx*100}%;background:${col}"></div></div><span class="v">${(key==='voed'&&r.s.est)||(key==='luier'&&r.s.estL)?'≈':''}${r.s[key]}${unit}</span></div>`}).join('')};
+  $('week').innerHTML=block('Voedingen per dag','voed','var(--pink)')+fleswk()+block('Moedermelk uit de fles','mm','var(--pink)',' ml')+block('Kunstvoeding','kv','var(--peach)',' ml')+block('Gekolfd per dag','kolf','var(--teal)',' ml')+block('Luiers per dag','luier','var(--yel)');
+}
+function renderImp(){
+  if(!imports.length)return;
+  $('imp').innerHTML=[...imports].sort((a,b)=>a.van<b.van?1:-1).map(i=>`<div class="cb" style="cursor:default"><h3>${esc(nice(i.van))} t/m ${esc(nice(i.tot))}</h3><div class="m">${esc(i.bron||'')}</div><p>${i.gemFlessen!=null?'Gemiddeld '+esc(String(i.gemFlessen).replace('.',','))+' flessen per dag':''}${i.gemMl!=null?' · '+esc(i.gemMl)+' ml per dag':''}${i.gemLuiers!=null?'Gemiddeld '+esc(String(i.gemLuiers).replace('.',','))+' luiers per dag':''}${i.gemPlas!=null?' · '+esc(String(i.gemPlas).replace('.',','))+' plas':''}${i.gemPoep!=null?' · '+esc(String(i.gemPoep).replace('.',','))+' poep':''}${i.tussen?' · gemiddeld '+esc(i.tussen)+' tussen wissels':''}</p>${i.luiers?`<p class="m">Per dag (ongeveer): ${Object.keys(i.luiers).sort().map(d=>esc(nice(d))+' '+esc(i.luiers[d])).join(' · ')}</p>`:''}${i.dagen?`<p class="m">Per dag (ongeveer): ${Object.keys(i.dagen).sort().map(d=>esc(nice(d))+' '+esc(i.dagen[d])).join(' · ')}</p>`:''}${i.opmerking?`<p class="m">${esc(i.opmerking)}</p>`:''}</div>`).join('');
+}
+function upcoming(){
+  const td=dkey(new Date());
+  const a=afspraken.map(x=>({id:x.id,datum:x.datum,tijd:x.tijd||'',wat:x.wat||'Consultatiebureau',note:x.note||'',src:'af'}));
+  for(const m of metingen)if(m.volgende&&!a.some(x=>x.datum===m.volgende))a.push({datum:m.volgende,tijd:'',wat:'Consultatiebureau',note:'',src:'m',mid:m.id});
+  return a.filter(x=>x.datum>=td).sort((x,y)=>(x.datum+x.tijd)<(y.datum+y.tijd)?-1:1);
+}
+function renderAf(){
+  const up=upcoming(),n=up[0];
+  $('sNext').hidden=!n;
+  if(n){const d=pday(n.datum),days=Math.round((d-pday(dkey(new Date())))/864e5);
+    $('sNextB').textContent=(days===0?'Vandaag':days===1?'Morgen':WD[d.getDay()]+' '+nice(n.datum))+(n.tijd?' '+n.tijd:'');
+    $('sNextS').textContent=n.wat.toLowerCase()}
+  $('afList').innerHTML=up.length?up.map(x=>`<div class="cb" ${x.src==='af'?`data-af="${esc(x.id)}"`:`data-mid="${esc(x.mid)}"`}><h3>${esc(WD[pday(x.datum).getDay()]+' '+nice(x.datum))}${x.tijd?' · '+esc(x.tijd):''}</h3><div class="m">${esc(x.wat)}</div>${x.note?`<p>${esc(x.note)}</p>`:''}</div>`).join(''):'<p class="empty">Geen aankomende afspraken.</p>';
+}
+function openAf(a){
+  const isNew=!a;a=a?{...a}:{id:uid(),datum:'',tijd:'',wat:'Consultatiebureau'};cur=null;
+  form.innerHTML=`<h3>Afspraak</h3>
+  <div class="two"><label class="f"><span>Datum</span><input type="date" id="ax-datum" name="datum" value="${esc(a.datum)}"></label><label class="f"><span>Tijd</span><input type="time" id="ax-tijd" name="tijd" value="${esc(a.tijd||'')}"></label></div>
+  <div class="f"><span>Wat</span><div class="seg">${['Consultatiebureau','Huisarts','Ziekenhuis','Anders'].map(o=>`<label><input type="radio" name="wat" value="${o}"${a.wat===o?' checked':''}><span>${o}</span></label>`).join('')}</div></div>
+  <label class="f"><span>Notitie</span><textarea id="ax-note" name="note">${esc(a.note||'')}</textarea></label>
+  <div class="acts"><button class="btn" type="submit">Opslaan</button><button class="btn alt" type="button" id="fx-cancel">Annuleer</button>${isNew?'':'<button class="btn del" type="button" id="fx-del">Verwijder</button>'}</div>`;
+  $('fx-cancel').addEventListener('click',()=>dlg.close());
+  const del=$('fx-del');if(del)del.addEventListener('click',async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Zeker weten?';return}dlg.close();if(await write(()=>db.doc('afspraken/'+a.id).delete())){afspraken=afspraken.filter(x=>x.id!==a.id);renderAf();toast('Afspraak verwijderd')}});
+  form.onsubmit=async e=>{e.preventDefault();const fd=new FormData(form);const o={id:a.id};for(const[k,v]of fd.entries())if(v!=='')o[k]=v;if(!o.datum){toast('Vul een datum in');return}form.onsubmit=null;dlg.close();
+    if(await write(()=>db.doc('afspraken/'+a.id).set(o))){afspraken=afspraken.filter(x=>x.id!==a.id).concat(o);renderAf();toast('Afspraak opgeslagen')}};
+  dlg.showModal();
+}
+function renderGrowth(){
+  const pts=metingen.filter(m=>m.g).map(m=>({d:m.datum,g:+m.g})).sort((a,b)=>a.d<b.d?-1:1);
+  if(S.geboortegewicht&&S.geboorte&&!pts.some(p=>p.d===S.geboorte))pts.unshift({d:S.geboorte,g:+S.geboortegewicht,birth:1});
+  const last=pts[pts.length-1],prev=pts[pts.length-2];
+  let st=[];
+  if(last){
+    st.push([last.g+' g','laatste gewicht, '+nice(last.d)]);
+    if(prev){const dd=Math.max(1,Math.round((pday(last.d)-pday(prev.d))/864e5));const diff=last.g-prev.g;
+      st.push([(diff>=0?'+':'')+diff+' g',`sinds ${nice(prev.d)} (${Math.round(diff/dd)} g/dag)`])}
+    const ref=S.geboortegewicht?+S.geboortegewicht:pts[0].g;
+    const pct=((last.g-ref)/ref*100);
+    st.push([(pct>=0?'+':'')+pct.toFixed(1).replace('.',',')+'%',S.geboortegewicht?'t.o.v. geboortegewicht':'t.o.v. eerste meting'])
+    const lowest=pts.reduce((a,b)=>b.g<a.g?b:a);
+    if(lowest!==last&&!S.geboortegewicht)st[2][1]+=` · laagste ${lowest.g} g op ${nice(lowest.d)}`;
+  }
+  const L=metingen.filter(m=>m.cm).sort((a,b)=>a.datum<b.datum?-1:1).pop();
+  if(L)st.push([String(L.cm).replace('.',',')+' cm','lengte, '+nice(L.datum)]);
+  $('gStats').innerHTML=st.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')||'<p class="empty">Nog geen metingen.</p>';
+  if(last&&prev){const diff=last.g-prev.g;$('growTitle').textContent=diff>=0?`Lo groeit: ${last.g} gram`:`Lo weegt ${last.g} gram`}
+  drawChart(pts);renderAf();
+  const cb=metingen.filter(m=>m.waar==='Consultatiebureau').sort((a,b)=>a.datum<b.datum?1:-1);
+  $('cbList').innerHTML=cb.length?cb.map(m=>`<div class="cb" data-mid="${esc(m.id)}"><h3>${esc(nice(m.datum))}</h3><div class="m">${[m.g&&m.g+' g',m.cm&&String(m.cm).replace('.',',')+' cm',m.hoofd&&'hoofd '+String(m.hoofd).replace('.',',')+' cm'].filter(Boolean).map(esc).join(' · ')||'Geen metingen'}${m.volgende?' · volgende afspraak '+esc(nice(m.volgende)):''}</div>${m.note?`<p>${esc(m.note)}</p>`:''}</div>`).join(''):'<p class="empty">Nog geen bezoeken vastgelegd.</p>';
+  const all=[...metingen].sort((a,b)=>a.datum<b.datum?1:-1);
+  $('mTable').innerHTML=all.map(m=>`<tr data-mid="${esc(m.id)}"><td>${esc(nice(m.datum))}</td><td>${m.g?esc(m.g)+' g':''}</td><td>${m.cm?esc(String(m.cm).replace('.',','))+' cm':''}</td><td>${esc(m.waar||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nog geen metingen.</td></tr>';
+}
+let lastPts=[];
+function drawChart(pts){
+  lastPts=pts;const svg=$('chart');const W=svg.clientWidth||600,H=260;
+  if(pts.length<1){svg.innerHTML='';return}
+  const pl=46,pr=16,pt=26,pb=30;
+  const xs=pts.map(p=>pday(p.d).getTime()),ys=pts.map(p=>p.g);
+  let x0=Math.min(...xs),x1=Math.max(...xs);if(x1===x0)x1=x0+864e5;
+  let y0=Math.min(...ys),y1=Math.max(...ys);const padY=Math.max(50,(y1-y0)*.15);y0-=padY;y1+=padY;
+  const X=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr),Y=y=>pt+(1-(y-y0)/(y1-y0))*(H-pt-pb);
+  let g='';
+  const step=Math.max(50,Math.ceil((y1-y0)/4/50)*50);
+  for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text>`;
+  if(S.geboortegewicht){const yb=Y(+S.geboortegewicht);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yb}" y2="${yb}" stroke="var(--peach)" stroke-dasharray="5 4"/><text x="${W-pr}" y="${yb-5}" text-anchor="end" font-size="12" fill="var(--mut)">geboortegewicht</text>`}
+  g+=`<polyline fill="none" stroke="var(--pink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p,i)=>X(xs[i])+','+Y(p.g)).join(' ')}"/>`;
+  const every=Math.ceil(pts.length/Math.max(2,Math.floor((W-pl)/70)));
+  pts.forEach((p,i)=>{const x=X(xs[i]),y=Y(p.g);g+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--plum)" stroke-width="2.5"/>`;
+    if(i%every===0||i===pts.length-1){g+=`<text x="${x}" y="${y-11}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${p.g}</text><text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${esc(nice(p.d))}</text>`}});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const ro=new ResizeObserver(()=>drawChart(lastPts));ro.observe($('chart'));
+function renderAll(){renderHeader();renderToday();renderDay();renderGrowth();fillSettings()}
+let setDirty=false;
+function fillSettings(){if(setDirty)return;$('sBirth').value=S.geboorte||'';$('sDue').value=S.uitgerekend||'';$('sBW').value=S.geboortegewicht??'';$('sBL').value=S.geboortelengte??'';$('sVD').value=S.vitD??'';$('sVK').value=S.vitK??'';$('sRW').value=S.rekengewicht??'';$('sMK').value=S.mlPerKg??''}
+
+/* ---------- quick buttons ---------- */
+$('quick').innerHTML=['fles','kolf','luier','bad','noot'].map(t=>`<button type="button" data-q="${t}"><svg viewBox="0 0 24 24" style="color:${T[t].c}">${ICON[t]}</svg>${T[t].l}</button>`).join('');
+$('quick').insertAdjacentHTML('beforeend',`<button type="button" class="sp" id="spBtn"><svg viewBox="0 0 24 24">${ICON.spraak}</svg>Inspreken</button>`);
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)openEv({type:b.dataset.q})});
+$('spBtn').addEventListener('click',e=>{e.stopPropagation();openVoice()});
+
+/* ---------- spraak ---------- */
+let dict=null,sample=null,vCtl=null;
+const NUM={een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,half:null};
+function localParse(txt){
+  const out=[],now=new Date();const low=' '+txt.toLowerCase()+' ';
+  const parts=low.split(/(?:,|\.| en daarna | daarna | en (?=(?:een |de |hij |lo |)(?:fles|luier|kolf|gekolfd|bad|douche|vitamine)))/);
+  for(const p of parts){
+    let t=null;const m=p.match(/(\d{1,2})[:.](\d{2})/)||p.match(/om (\d{1,2}) uur/)||p.match(/om (een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf) uur/);
+    if(m){let h=isNaN(+m[1])?NUM[m[1]]:+m[1];const mi=m[2]?+m[2]:0;const d=new Date(now);d.setHours(h,mi,0,0);if(d-now>30*60000)d.setDate(d.getDate()-1);t=d.getTime()}
+    const ml=(p.match(/(\d+)\s*(ml|milliliter|cc)/)||[])[1];
+    const door=/vera/.test(p)?'Vera':/jochem/.test(p)?'Jochem':undefined;
+    const base={t:t||Date.now(),...(door?{door}:{})};
+    if(/kunstvoeding|kunstmelk|fles|flesje|gedronken|drinken/.test(p)&&!/kolf/.test(p)){
+      const both=/kunst/.test(p)&&/moedermelk/.test(p);
+      if(both){const nums=[...p.matchAll(/(\d+)\s*(?:ml|milliliter|cc)?\s*(kunst\w*|moedermelk)/g)];for(const n of nums)out.push({...base,type:'fles',ml:+n[1],inhoud:/kunst/.test(n[2])?'Kunstvoeding':'Moedermelk'})}
+      if(!out.some(o=>o.type==='fles'&&o.t===base.t))out.push({...base,type:'fles',...(ml?{ml:+ml}:{}),inhoud:/moedermelk|afgekolfd/.test(p)?'Moedermelk':'Kunstvoeding'})}
+    else if(/kolf|gekolfd/.test(p)){out.push({...base,type:'kolf',...(ml?{ml:+ml}:{})})}
+    if(/luier|verschoon|plas|poep/.test(p)){const pl=/plas|nat/.test(p),po=/poep|vies/.test(p);out.push({...base,type:'luier',soort:pl&&po?'Plas + poep':po?'Poep':'Plas',...(/klein/.test(p)?{maat:'Klein'}:/groot|veel/.test(p)?{maat:'Groot'}:/medium|gemiddeld/.test(p)?{maat:'Medium'}:{})})}
+    if(/vitamine d|vitamine k|vitamines|druppels/.test(p)){if(/vitamine d|vitamines|beide/.test(p))out.push({...base,type:'vitD',dr:S.vitD});if(/vitamine k|vitamines|beide|en k/.test(p))out.push({...base,type:'vitK',dr:S.vitK})}
+    if(/bad|douche/.test(p)){out.push({...base,type:'bad',soort:/douche/.test(p)?'Douche':/emmer/.test(p)?'Emmerbad':'Badje'});continue}
+  }
+  return out;
+}
+async function aiParse(txt){
+  if(!sample)return null;
+  const now=new Date();
+  const prompt=`Je zet een gesproken zin van een ouder om in registraties voor een babylogboek van baby Lo.
+Nu is het ${dkey(now)} ${hm(now)} (Nederlandse tijd). De ouders heten Jochem en Vera. Lo krijgt alleen flesvoeding: afgekolfde moedermelk en/of kunstvoeding. Geen directe borstvoeding.
+Antwoord met alleen een JSON-array. Elk item heeft:
+- "type": "fles" | "kolf" | "luier" | "bad" | "vitD" | "vitK" | "noot"
+- "datum": "YYYY-MM-DD" en "tijd": "HH:MM". Geen tijd genoemd: gebruik nu. Een genoemde tijd die meer dan een half uur in de toekomst ligt, hoort bij gisteren. "Net"/"zojuist" = nu. "Een uur geleden" = nu min een uur.
+- fles: "ml" (getal), "inhoud": "Moedermelk" of "Kunstvoeding". Twee soorten in één voeding = twee items met dezelfde tijd.
+- kolf: "l" en/of "r" (ml per kant) of "ml" (totaal), optioneel "min".
+- luier: "soort": "Plas" | "Poep" | "Plas + poep" | "Droog", optioneel "maat": "Klein" | "Medium" | "Groot", optioneel "note".
+- bad: "soort": "Badje" | "Douche" | "Emmerbad".
+- vitD/vitK: "dr" (druppels; standaard D=${S.vitD}, K=${S.vitK}). "Vitamines" of "druppels" zonder letter = beide.
+- noot: "note" voor alles wat niet past.
+Laat velden weg die je niet weet. Verzin niets.
+Voorbeeld: [{"type":"fles","datum":"2026-12-18","tijd":"03:10","ml":90,"inhoud":"Kunstvoeding","door":"Vera"}]
+
+Zin: ${txt.replace(/"""/g,'')}`;
+  const arr=await sample.json(prompt,{modelTier:'quick',signal:vCtl.signal});
+  if(!Array.isArray(arr))throw {code:'invalid_json'};
+  const ok=['fles','kolf','luier','bad','vitD','vitK','noot'];
+  return arr.filter(x=>x&&ok.includes(x.type)).map(x=>{
+    const e={type:x.type};let t=Date.now();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(x.datum||'')&&/^\d{1,2}:\d{2}$/.test(x.tijd||'')){const[y,m,d]=x.datum.split('-').map(Number);const[h,mi]=x.tijd.split(':').map(Number);t=new Date(y,m-1,d,h,mi).getTime()}
+    e.t=t;
+    for(const k of['ml','l','r','min','dr'])if(x[k]!=null&&!isNaN(+x[k]))e[k]=+x[k];
+    if(['Moedermelk','Kunstvoeding'].includes(x.inhoud))e.inhoud=x.inhoud;
+    if(typeof x.soort==='string'&&x.soort.length<20)e.soort=x.soort;
+    if(['Klein','Medium','Groot'].includes(x.maat))e.maat=x.maat;
+    if(typeof x.note==='string')e.note=x.note.slice(0,300);
+    if(PEOPLE.includes(x.door))e.door=x.door;else if(myName())e.door=myName();
+    return e});
+}
+let props=[];
+function openVoice(){
+  cur=null;props=[];
+  form.innerHTML=`<h3>Inspreken</h3>
+  <p class="note" id="vHint">Zeg bijvoorbeeld: "Om 3 uur 90 ml kunstvoeding en 10 ml moedermelk, en een plasluier."</p>
+  <button type="button" class="mic" id="vMic" aria-label="Start inspreken" hidden><svg viewBox="0 0 24 24">${ICON.spraak}</svg></button>
+  <textarea class="vtxt" id="vTxt" placeholder="Typ of spreek in, bijvoorbeeld met de microfoon van je toetsenbord"></textarea>
+  <p class="note" id="vPart"></p>
+  <ul class="prop" id="vProps"></ul>
+  <div class="acts"><button class="btn" type="button" id="vGo">Verwerk</button><button class="btn alt" type="button" id="fx-cancel">Annuleer</button></div>`;
+  $('fx-cancel').addEventListener('click',()=>{vCtl?.abort();if(dict?.active())dict.stop();dlg.close()});
+  const mic=$('vMic');
+  if(dict){mic.hidden=false;mic.addEventListener('click',()=>{
+    if(dict.active()){dict.stop().catch(()=>{});return}
+    dict.start({language:'nl'}).catch(err=>{if(err?.code==='not_granted'||err?.code==='unavailable'){mic.hidden=true;$('vHint').textContent='Spraak werkt hier niet. Gebruik de microfoon op je toetsenbord.'}})})}
+  else $('vHint').textContent+=' Tik in het tekstvak en gebruik de microfoon op je toetsenbord.';
+  $('vGo').addEventListener('click',async()=>{
+    if(props.length){await saveProps();return}
+    if(dict?.active())await dict.stop().catch(()=>{});
+    const txt=$('vTxt').value.trim();if(!txt)return;
+    const go=$('vGo');go.disabled=true;go.textContent='Bezig…';
+    let list=null;vCtl=new AbortController();
+    try{list=await aiParse(txt)}catch(err){if(err?.code==='cancelled')return;list=null}
+    if(!list||!list.length)list=localParse(txt);
+    go.disabled=false;
+    props=list;
+    if(!props.length){$('vProps').innerHTML='<li>Ik kon hier geen registratie uit halen. Probeer het anders te zeggen.</li>';go.textContent='Verwerk';return}
+    $('vProps').innerHTML=props.map((e,i)=>`<li><input type="checkbox" checked id="vp${i}" aria-label="Opslaan"><label for="vp${i}"><b>${hm(e.t)}${dkey(new Date(e.t))!==dkey(new Date())?' ('+esc(nice(dkey(new Date(e.t))))+')':''} ${esc(T[e.type].l)}</b> <span class="who">${esc(desc(e))}</span></label></li>`).join('');
+    go.textContent=`Opslaan (${props.length})`;
+  });
+  dlg.showModal();
+}
+async function saveProps(){
+  const sel=props.filter((e,i)=>$('vp'+i)?.checked);dlg.close();
+  for(const e of sel){const ev={id:uid(),...e};const ok=await write(()=>db.collection(`months/${mk(ev.t)}/events`).doc(ev.id).set(ev));if(ok)months[mk(ev.t)]?.ev.set(ev.id,ev)}
+  renderAll();toast(sel.length+' '+(sel.length===1?'registratie':'registraties')+' opgeslagen');props=[];
+}
+$('vits').addEventListener('click',async e=>{const b=e.target.closest('[data-vit]');if(!b)return;
+  const t=b.dataset.vit,ex=dayEv(dkey(new Date())).find(x=>x.type===t);
+  if(ex)openEv(ex);else await saveEv({id:uid(),type:t,t:Date.now(),dr:t==='vitD'?S.vitD:S.vitK,...(myName()?{door:myName()}:{})});});
+for(const id of['tlToday','tlDay'])$(id).addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li)return;const ev=months[li.dataset.m]?.ev.get(li.dataset.id);if(ev)openEv(ev)});
+
+/* ---------- event sheet ---------- */
+const dlg=$('dlg'),form=$('dForm');
+let cur=null,timeEdited=false;
+function fieldHTML(f,v){
+  if(f.two)return `<div class="two">${f.two.map(x=>fieldHTML(x,v)).join('')}</div>`;
+  const val=v[f.k]??'';
+  if(f.seg)return `<div class="f"><span>${f.l}</span><div class="seg">${f.seg.map(o=>`<label><input type="radio" name="${f.k}" value="${esc(o)}"${val===o?' checked':''}><span>${esc(o)}</span></label>`).join('')}</div></div>`;
+  if(f.num)return `<label class="f"><span>${f.l}</span><input type="number" inputmode="decimal" min="0" id="fx-${f.k}" name="${f.k}" value="${esc(val)}"></label>`;
+  if(f.area)return `<label class="f"><span>${f.l}</span><textarea id="fx-${f.k}" name="${f.k}">${esc(val)}</textarea></label>`;
+  return `<label class="f"><span>${f.l}</span><input type="text" id="fx-${f.k}" name="${f.k}" value="${esc(val)}"></label>`;
+}
+function openEv(ev){
+  const isNew=!ev.id;
+  cur={...ev};if(isNew){cur.id=uid();cur.t=Date.now();if(cur.type==='fles')cur.inhoud='Moedermelk';if(cur.type==='borst')cur.kant='Links';if(cur.type==='luier')cur.soort='Plas';if(cur.type==='bad')cur.soort='Badje'}
+  if(isNew&&myName())cur.door=myName();
+  cur.isNew=isNew;timeEdited=false;
+  const d=new Date(cur.t);
+  form.innerHTML=`<h3>${esc(T[cur.type].l)}</h3>
+  <div class="two"><label class="f"><span>Datum</span><input type="date" id="fx-date" value="${dkey(d)}"></label><label class="f"><span>Tijd</span><input type="time" id="fx-time" value="${hm(cur.t)}"></label></div>
+  ${FIELDS[cur.type].map(f=>fieldHTML(f,cur)).join('')}
+  <div class="acts"><button class="btn" type="submit" value="save">Opslaan</button><button class="btn alt" type="button" id="fx-cancel">Annuleer</button>${isNew?'':'<button class="btn del" type="button" id="fx-del">Verwijder</button>'}</div>`;
+  $('fx-date').addEventListener('input',()=>timeEdited=true);$('fx-time').addEventListener('input',()=>timeEdited=true);
+  $('fx-cancel').addEventListener('click',()=>dlg.close());
+  const del=$('fx-del');if(del)del.addEventListener('click',async()=>{if(del.dataset.sure){dlg.close();await delEv(ev)}else{del.dataset.sure=1;del.textContent='Zeker weten?'}});
+  dlg.showModal();
+  const first=form.querySelector('input[type=number]');if(first&&isNew&&window.matchMedia?.('(pointer:fine)')?.matches)first.focus();
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!cur)return;
+  const fd=new FormData(form);const ev={id:cur.id,type:cur.type,by:cur.by||me||null};
+  for(const [k,v] of fd.entries()){if(v==='')continue;ev[k]=(/^(ml|min|l|r|dr)$/.test(k))?+v:v}
+  if(timeEdited||!cur.isNew){const [y,m,d]=$('fx-date').value.split('-').map(Number);const [h,mi]=$('fx-time').value.split(':').map(Number);
+    if(y&&!isNaN(h)){const nt=new Date(y,m-1,d,h,mi);const old=new Date(cur.t);nt.setSeconds(old.getSeconds());ev.t=(!timeEdited&&!cur.isNew)?cur.t:nt.getTime()}else ev.t=cur.t}
+  else ev.t=Date.now();
+  if(ev.door)try{localStorage.setItem('lo-door',ev.door)}catch(x){}
+  const oldT=cur.isNew?null:cur.t;
+  dlg.close();
+  await saveEv(ev,oldT);
+});
+
+/* ---------- writes ---------- */
+function toast(msg,undo){$('tMsg').textContent=msg;$('tUndo').style.display=undo?'':'none';$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:3500);toast.undo=undo}
+$('tUndo').addEventListener('click',async()=>{$('toast').classList.remove('on');if(toast.undo)await toast.undo()});
+async function write(fn,ok){
+  if(!db){toast('Niet verbonden, er is niets opgeslagen.');return false}
+  try{await fn();return true}catch(err){
+    if(err?.code==='unavailable'){try{await new Promise(r=>setTimeout(r,800+Math.random()*800));await fn();return true}catch(e2){}}
+    if(err?.code==='permission-denied'){canWrite=false;banner('Dit account heeft geen toegang tot de gegevens van Lo.')}
+    else if(err?.code==='quota_exceeded')toast('Opslag is vol, er is niets opgeslagen.');
+    else toast('Opslaan lukte niet, probeer het nog eens.');
+    return false}
+}
+async function saveEv(ev,oldT){
+  const body={...ev};delete body.isNew;
+  const ok=await write(async()=>{
+    await db.collection(`months/${mk(ev.t)}/events`).doc(ev.id).set(body);
+    if(oldT&&mk(oldT)!==mk(ev.t))await db.collection(`months/${mk(oldT)}/events`).doc(ev.id).delete();
+  });
+  if(ok){const m=months[mk(ev.t)];if(m){m.ev.set(ev.id,body);renderAll()}
+    if(oldT==null)toast(T[ev.type].l+' opgeslagen om '+hm(ev.t),()=>delEv(body,true));else toast('Aangepast')}
+}
+async function delEv(ev,silent){
+  const ok=await write(()=>db.collection(`months/${mk(ev.t)}/events`).doc(ev.id).delete());
+  if(ok){months[mk(ev.t)]?.ev.delete(ev.id);renderAll();if(!silent)toast('Verwijderd',()=>saveEv(ev,ev.t))}
+}
+
+/* ---------- metingen ---------- */
+function openM(m,cb){
+  const isNew=!m;m=m?{...m}:{id:uid(),datum:dkey(new Date()),waar:cb?'Consultatiebureau':'Thuis'};
+  const isCB=m.waar==='Consultatiebureau';
+  form.innerHTML=`<h3>${isCB?'Bezoek consultatiebureau':'Meting'}</h3>
+  <label class="f"><span>Datum</span><input type="date" id="mx-datum" name="datum" value="${esc(m.datum)}"></label>
+  <div class="two"><label class="f"><span>Gewicht (gram)</span><input type="number" inputmode="numeric" id="mx-g" name="g" value="${esc(m.g??'')}"></label>
+  <label class="f"><span>Lengte (cm)</span><input type="number" inputmode="decimal" step="0.1" id="mx-cm" name="cm" value="${esc(m.cm??'')}"></label></div>
+  <label class="f"><span>Hoofdomtrek (cm)</span><input type="number" inputmode="decimal" step="0.1" id="mx-hoofd" name="hoofd" value="${esc(m.hoofd??'')}"></label>
+  <div class="f"><span>Waar</span><div class="seg">${['Consultatiebureau','Kraamzorg','Thuis','Ziekenhuis'].map(o=>`<label><input type="radio" name="waar" value="${o}"${m.waar===o?' checked':''}><span>${o}</span></label>`).join('')}</div></div>
+  <label class="f"><span>Notities en adviezen</span><textarea id="mx-note" name="note">${esc(m.note??'')}</textarea></label>
+  <label class="f"><span>Volgende afspraak</span><input type="date" id="mx-volgende" name="volgende" value="${esc(m.volgende??'')}"></label>
+  <div class="acts"><button class="btn" type="submit">Opslaan</button><button class="btn alt" type="button" id="fx-cancel">Annuleer</button>${isNew?'':'<button class="btn del" type="button" id="fx-del">Verwijder</button>'}</div>`;
+  cur=null;
+  $('fx-cancel').addEventListener('click',()=>dlg.close());
+  const del=$('fx-del');if(del)del.addEventListener('click',async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent='Zeker weten?';return}dlg.close();
+    if(await write(()=>db.doc('metingen/'+m.id).delete())){metingen=metingen.filter(x=>x.id!==m.id);renderGrowth();toast('Meting verwijderd')}});
+  form.onsubmit=async e=>{e.preventDefault();form.onsubmit=null;const fd=new FormData(form);const o={id:m.id,by:m.by||me||null};
+    for(const[k,v]of fd.entries()){if(v==='')continue;o[k]=/^(g|cm|hoofd)$/.test(k)?+v:v}
+    if(!o.datum){toast('Vul een datum in');return}
+    dlg.close();
+    if(await write(()=>db.doc('metingen/'+m.id).set(o))){metingen=metingen.filter(x=>x.id!==m.id).concat(o);renderGrowth();toast('Meting opgeslagen')}};
+  dlg.showModal();
+}
+dlg.addEventListener('close',()=>{form.onsubmit=null});
+$('addCB').addEventListener('click',()=>openM(null,true));
+$('addM').addEventListener('click',()=>openM(null,false));
+$('addAf').addEventListener('click',()=>openAf(null));
+$('afList').addEventListener('click',e=>{const c=e.target.closest('[data-af],[data-mid]');if(!c)return;if(c.dataset.af)openAf(afspraken.find(x=>x.id===c.dataset.af));else openM(metingen.find(m=>m.id===c.dataset.mid))});
+$('cbList').addEventListener('click',e=>{const c=e.target.closest('[data-mid]');if(c)openM(metingen.find(m=>m.id===c.dataset.mid))});
+$('mTable').addEventListener('click',e=>{const c=e.target.closest('[data-mid]');if(c)openM(metingen.find(m=>m.id===c.dataset.mid))});
+$('setForm').addEventListener('input',()=>setDirty=true);
+$('saveSet').addEventListener('click',async()=>{
+  const n=v=>v===''?null:+v;
+  const o={geboorte:$('sBirth').value||null,uitgerekend:$('sDue').value||null,geboortegewicht:n($('sBW').value),geboortelengte:n($('sBL').value),vitD:n($('sVD').value),vitK:n($('sVK').value),rekengewicht:n($('sRW').value),mlPerKg:n($('sMK').value)||150,rekendatum:S.rekendatum||null};
+  if(o.rekengewicht!==(S.rekengewicht??null))o.rekendatum=dkey(new Date());
+  if(await write(()=>db.doc('instellingen/lo').set(o))){S={...S,...o};setDirty=false;renderAll();toast('Gegevens opgeslagen')}
+});
+
+/* ---------- nav ---------- */
+const VIEWS=['vandaag','dagen','groei'];
+function show(v){if(!VIEWS.includes(v))v='vandaag';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='groei')drawChart(lastPts)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(location.hash!=='#'+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v);scrollTo(0,0)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+const shift=n=>{const d=pday(selDay);d.setDate(d.getDate()+n);selDay=dkey(d);calM=selDay.slice(0,7);renderDay()};
+$('dPrev').addEventListener('click',()=>shift(-1));
+$('tPrev').addEventListener('click',()=>{const d=pday(tDay||dkey(new Date()));d.setDate(d.getDate()-1);tDay=dkey(d);renderToday()});
+$('tNext').addEventListener('click',()=>{if(!tDay)return;const d=pday(tDay);d.setDate(d.getDate()+1);tDay=dkey(d);renderToday()});
+$('tBack').addEventListener('click',()=>{tDay=null;renderToday()});
+$('cPrev').addEventListener('click',()=>{const[y,m]=calM.split('-').map(Number);calM=dkey(new Date(y,m-2,1)).slice(0,7);renderCal()});
+$('cNext').addEventListener('click',()=>{const[y,m]=calM.split('-').map(Number);calM=dkey(new Date(y,m,1)).slice(0,7);renderCal()});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;selDay=b.dataset.d;renderDay();$('dLabel').scrollIntoView({behavior:matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'})});$('dNext').addEventListener('click',()=>shift(1));
+$('dPick').addEventListener('change',()=>{if($('dPick').value){selDay=$('dPick').value;calM=selDay.slice(0,7);renderDay()}});
+setInterval(()=>{renderHeader();renderAlert();renderGoal()},30000);
+$('vitAlert').addEventListener('click',async e=>{const b=e.target.closest('[data-vit]');if(!b)return;const t=b.dataset.vit;b.disabled=true;$('vitAlert').dataset.k='';await saveEv({id:uid(),type:t,t:Date.now(),dr:t==='vitD'?S.vitD:S.vitK,...(myName()?{door:myName()}:{})})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+
+/* ---------- data ---------- */
+function banner(t){$('banner').textContent=t;$('banner').classList.toggle('on',!!t)}
+function ensureMonth(key){
+  if(!db||months[key])return;
+  const m=months[key]={ev:new Map(),ready:false};
+  db.collection(`months/${key}/events`).onSnapshot(snap=>{
+    m.ev=new Map(snap.docs.map(d=>[d.id,{...d.data(),id:d.id}]));
+    if(!snap.metadata.fromCache){m.ready=true;clearTimeout(loadT);if(canWrite)banner('')}
+    resolveNames();renderAll();
+  },err=>{clearTimeout(loadT);banner(err?.code==='permission-denied'?"Dit account heeft geen toegang tot de gegevens van Lo.":'De gegevens zijn niet bereikbaar. Probeer het later opnieuw.')});
+}
+let loadT;
+async function resolveNames(){
+  return;
+  const ids=[...new Set(allEv().map(e=>e.by).concat(metingen.map(m=>m.by)).filter(Boolean))].filter(i=>!(i in names));
+  if(!ids.length)return;
+  try{const ps=await user.profiles(ids);let ch=false;for(const i of ids){const n=(ps?.[i]?.name||'').split(' ')[0];names[i]=n;if(n)ch=true}if(ch)renderAll()}catch(e){}
+}
+function waitLogin(){
+  const auth=firebase.auth();
+  return new Promise(res=>{
+    let done=false;
+    auth.onAuthStateChanged(async u=>{
+      if(u&&!u.emailVerified){try{await u.reload()}catch(e){}u=auth.currentUser}
+      if(u&&u.emailVerified){$('login').classList.remove('on');if(!done){done=true;res(u)}return}
+      $('login').classList.add('on');
+      if(u&&!u.emailVerified){$('lMsg').textContent='We hebben een bevestigingsmail gestuurd naar '+u.email+'. Klik op de link in die mail en log daarna hier opnieuw in.'}
+    });
+    const err=e=>{$('lErr').textContent={'auth/invalid-credential':'E-mailadres of wachtwoord klopt niet.','auth/wrong-password':'Wachtwoord klopt niet.','auth/user-not-found':'Dit account bestaat nog niet. Kies Account aanmaken.','auth/email-already-in-use':'Dit e-mailadres heeft al een account. Log in.','auth/weak-password':'Kies een wachtwoord van minstens 6 tekens.','auth/invalid-email':'Dit e-mailadres klopt niet.'}[e?.code]||'Dat lukte niet. Probeer het opnieuw.'};
+    $('lForm').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';try{const c=await auth.signInWithEmailAndPassword($('lEmail').value.trim(),$('lPass').value);await c.user.reload();if(!auth.currentUser.emailVerified){await auth.currentUser.sendEmailVerification().catch(()=>{});$('lMsg').textContent='Bevestig eerst je e-mailadres via de link in je mail, en log dan opnieuw in.';await auth.signOut()}else location.reload()}catch(x){err(x)}});
+    $('lNew').addEventListener('click',async()=>{$('lErr').textContent='';try{const c=await auth.createUserWithEmailAndPassword($('lEmail').value.trim(),$('lPass').value);await c.user.sendEmailVerification();$('lMsg').textContent='Account gemaakt. Klik op de link in de mail die we stuurden, en log dan hier in.';await auth.signOut()}catch(x){err(x)}});
+    $('lReset').addEventListener('click',async()=>{const m=$('lEmail').value.trim();if(!m){$('lErr').textContent='Vul eerst je e-mailadres in.';return}try{await auth.sendPasswordResetEmail(m);$('lMsg').textContent='We hebben een mail gestuurd om je wachtwoord opnieuw in te stellen.'}catch(x){err(x)}});
+  });
+}
+function makeDict(){
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return null;
+  let rec=null,st='idle',stopRes=null;const hp=[],hf=[],hs=[];
+  const set=(x,reason)=>{st=x;hs.forEach(h=>h({state:x,reason}))};
+  return{active:()=>st!=='idle',onPartial:h=>hp.push(h),onFinal:h=>hf.push(h),onState:h=>hs.push(h),
+    start(){return new Promise((res,rej)=>{try{rec=new R();rec.lang='nl-NL';rec.interimResults=true;rec.continuous=true;
+      rec.onstart=()=>{set('listening');res()};
+      rec.onresult=e=>{let im='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)hf.forEach(h=>h({text:' '+r[0].transcript}));else im+=r[0].transcript}hp.forEach(h=>h({text:im}))};
+      rec.onerror=e=>{const c=e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':'upstream_error';if(st==='starting')rej({code:c})};
+      rec.onend=()=>{set('idle','stopped');if(stopRes){stopRes();stopRes=null}};
+      set('starting');rec.start()}catch(e){set('idle');rej({code:'unavailable'})}})},
+    stop(){return new Promise(r=>{if(!rec||st==='idle')return r();stopRes=r;rec.stop()})}};
+}
+$('logout').addEventListener('click',async()=>{await firebase.auth().signOut();location.reload()});
+$('expBtn').addEventListener('click',async()=>{
+  if(!db)return;const out={};
+  for(const c of['instellingen','metingen','afspraken','import'])out[c]=(await db.collection(c).get()).docs.map(d=>({id:d.id,...d.data()}));
+  const mm=new Set();const t0=pday(S.geboorte||'2026-11-29');for(let d=new Date(t0.getFullYear(),t0.getMonth(),1);d<=new Date();d.setMonth(d.getMonth()+1))mm.add(dkey(d).slice(0,7));
+  out.months={};for(const m of mm)out.months[m]=(await db.collection(`months/${m}/events`).get()).docs.map(d=>({id:d.id,...d.data()}));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));a.download=`lo-backup-${dkey(new Date())}.json`;a.click();
+});
+$('impFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f||!db)return;$('impMsg').textContent='Bezig met terugzetten…';
+  try{const o=JSON.parse(await f.text());let n=0;
+    for(const c of['instellingen','metingen','afspraken','import'])for(const d of o[c]||[]){const{id,...rest}=d;if(!/^[\w.:@+~-]+$/.test(id))continue;await db.collection(c).doc(id).set(rest,{merge:true});n++}
+    for(const m in o.months||{}){if(!/^\d{4}-\d{2}$/.test(m))continue;for(const d of o.months[m]){const{id,...rest}=d;if(!/^[\w.:@+~-]+$/.test(id))continue;await db.collection(`months/${m}/events`).doc(id).set(rest,{merge:true});n++}}
+    $('impMsg').textContent=n+' items teruggezet.';}catch(x){$('impMsg').textContent='Dit bestand kon niet worden teruggezet.'}
+  e.target.value='';
+});
+(async()=>{
+  renderAll();
+  const cfg=window.FIREBASE_CONFIG;
+  if(!cfg||!window.firebase){banner('De app is nog niet ingesteld.');return}
+  firebase.initializeApp(cfg);
+  const fdb=firebase.firestore();
+  try{await fdb.enablePersistence({synchronizeTabs:true})}catch(e){}
+  const u=await waitLogin();
+  me=u.uid;db=fdb;$('meMail').textContent=u.email||'';
+  dict=makeDict();
+  if(dict){dict.onPartial(({text})=>{const p=$('vPart');if(p)p.textContent=text});dict.onFinal(({text})=>{const t=$('vTxt');if(t){t.value=(t.value+text).replace(/^\s+/,'')}const p=$('vPart');if(p)p.textContent=''});dict.onState(({state})=>{const m=$('vMic');if(m)m.classList.toggle('on',state!=='idle')})}
+  loadT=setTimeout(()=>banner('De gegevens laden nog… even geduld, of controleer je verbinding.'),10000);
+  const now=new Date(),pm=new Date(now.getFullYear(),now.getMonth()-1,1);
+  ensureMonth(dkey(now).slice(0,7));ensureMonth(dkey(pm).slice(0,7));
+  db.doc('instellingen/lo').onSnapshot(s=>{if(s.exists){S={...S,...s.data()};renderAll()}},()=>{});
+  db.collection('import').onSnapshot(s=>{imports=s.docs.map(d=>({...d.data(),id:d.id}));impF={};impL={};for(const i of [...imports].sort((a,b)=>a.van<b.van?-1:1)){Object.assign(impF,i.dagen||{});Object.assign(impL,i.luiers||{})}renderAll()},()=>{});
+  db.collection('afspraken').onSnapshot(s=>{afspraken=s.docs.map(d=>({...d.data(),id:d.id}));renderAf()},()=>{});
+  db.collection('metingen').onSnapshot(s=>{metingen=s.docs.map(d=>({...d.data(),id:d.id}));resolveNames();renderAll()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

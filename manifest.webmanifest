@@ -1,0 +1,16 @@
+{
+  "name": "Lo's logboek",
+  "short_name": "Lo",
+  "description": "Voedingen, luiers, vitamines en groei van Lo bijhouden.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4f9",
+  "theme_color": "#44628f",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
