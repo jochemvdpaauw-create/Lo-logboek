@@ -281,7 +281,7 @@ vitK:{l:'Vitamine K',c:'var(--plum)'}
 };
 const FIELDS={
 borst:[{k:'kant',l:'Kant',seg:['Links','Rechts','Beide']},{k:'min',l:'Duur (minuten)',num:1}],
-fles:[{k:'ml',l:'Hoeveelheid (ml)',num:1,big:1},{k:'inhoud',l:'Wat',seg:['Moedermelk','Kunstvoeding']}],
+fles:[{k:'ml',l:'Hoeveelheid (ml)',num:1,big:1}],
 kolf:[{two:[{k:'l',l:'Links (ml)',num:1},{k:'r',l:'Rechts (ml)',num:1}]},{k:'ml',l:'Of totaal (ml)',num:1},{k:'min',l:'Duur (minuten)',num:1}],
 luier:[{k:'soort',l:'Wat zat erin',seg:['Plas','Poep','Plas + poep','Droog']},{k:'maat',l:'Hoeveelheid',seg:['Klein','Medium','Groot']},{k:'note',l:'Opmerking (kleur, dikte)',text:1}],
 bad:[{k:'soort',l:'Soort',seg:['Badje','Douche','Emmerbad']},{k:'note',l:'Opmerking',text:1}],
@@ -336,7 +336,7 @@ function summary(list,dk){
   };
 }
 function sumHTML(s){
-  return [[(s.est?'≈':'')+s.voed,s.est?'flessen (oude app)':'voedingen'],[s.ml+' ml',`fles: ${s.mm} moedermelk, ${s.kv} kunstvoeding`],s.estL?['≈'+s.luier,'luiers (oude app)']:[s.plas+' / '+s.poep,'plas / poep'],[s.kolf+' ml','gekolfd']]
+  return [[(s.est?'≈':'')+s.voed,s.est?'flessen (oude app)':'voedingen'],[s.ml+' ml',s.mm?`fles: ${s.mm} moedermelk, ${s.kv} kunstvoeding`:'uit de fles'],s.estL?['≈'+s.luier,'luiers (oude app)']:[s.plas+' / '+s.poep,'plas / poep'],[s.kolf+' ml','gekolfd']]
    .map(([b,l])=>`<div><b>${esc(b)}</b><span>${l}</span></div>`).join('');
 }
 function tlHTML(list){
@@ -399,7 +399,7 @@ function renderGoal(){
   el.innerHTML=`<div class="goal"><h3>${st}: ${s.ml} van ${g.day} ml</h3>
   <div class="gbar" aria-hidden="true"><i style="width:${pct}%"></i><b style="left:${frac*100}%"></b></div>
   <p>Rond dit tijdstip hoort er ongeveer ${exp} ml in te zitten (streepje). Doel: ${g.per} ml per kilo × ${(g.w.g/1000).toFixed(2).replace('.',',')} kg (${esc(g.w.src)}). Bij ${g.feeds} voedingen per dag${g.feedsGuess?' (aangenomen)':''} is dat zo'n ${g.perFeed} ml per voeding.</p>
-  <p class="note">Telt alleen de flessen (moedermelk en kunstvoeding).</p></div>`;
+  <p class="note">Telt alle flessen.</p></div>`;
 }
 function renderAlert(){
   const now=new Date(),h=now.getHours(),list=dayEv(dkey(now));
@@ -443,7 +443,7 @@ function renderDay(){
     return `<p class="leg">Fles totaal t.o.v. doel (${g.day} ml, streepje)</p>`+rows.map(r=>{const d=pday(r.dk);const ok=r.s.ml>=g.day*.9;return `<div class="row"><span>${WD[d.getDay()]} ${d.getDate()}</span><div class="tr"><div class="f" style="width:${r.s.ml/mx*100}%;background:${ok?'var(--teal)':'var(--peach)'}"></div><span class="mk" style="left:${g.day/mx*100}%"></span></div><span class="v">${r.s.ml}</span></div>`}).join('')+'<p class="note">Dagen uit de oude app hebben geen ml per dag, die staan op 0.</p>'};
   const block=(lab,key,col,unit='')=>{const mx=Math.max(1,...rows.map(r=>r.s[key]));
     return `<p class="leg">${lab}</p>`+rows.map(r=>{const d=pday(r.dk);return `<div class="row"><span>${WD[d.getDay()]} ${d.getDate()}</span><div class="tr"><div class="f" style="width:${r.s[key]/mx*100}%;background:${col}"></div></div><span class="v">${(key==='voed'&&r.s.est)||(key==='luier'&&r.s.estL)?'≈':''}${r.s[key]}${unit}</span></div>`}).join('')};
-  $('week').innerHTML=block('Voedingen per dag','voed','var(--pink)')+fleswk()+block('Moedermelk uit de fles','mm','var(--pink)',' ml')+block('Kunstvoeding','kv','var(--peach)',' ml')+block('Gekolfd per dag','kolf','var(--teal)',' ml')+block('Luiers per dag','luier','var(--yel)');
+  $('week').innerHTML=block('Voedingen per dag','voed','var(--pink)')+fleswk()+block('Kunstvoeding','kv','var(--peach)',' ml')+block('Gekolfd per dag','kolf','var(--teal)',' ml')+block('Luiers per dag','luier','var(--yel)');
 }
 function renderImp(){
   if(!imports.length)return;
@@ -591,7 +591,7 @@ let props=[];
 function openVoice(){
   cur=null;props=[];
   form.innerHTML=`<h3>Inspreken</h3>
-  <p class="note" id="vHint">Zeg bijvoorbeeld: "Om 3 uur 90 ml kunstvoeding en 10 ml moedermelk, en een plasluier."</p>
+  <p class="note" id="vHint">Zeg bijvoorbeeld: "Om 3 uur 90 ml kunstvoeding en een plasluier."</p>
   <button type="button" class="mic" id="vMic" aria-label="Start inspreken" hidden><svg viewBox="0 0 24 24">${ICON.spraak}</svg></button>
   <textarea class="vtxt" id="vTxt" placeholder="Typ of spreek in, bijvoorbeeld met de microfoon van je toetsenbord"></textarea>
   <p class="note" id="vPart"></p>
@@ -642,7 +642,7 @@ function fieldHTML(f,v){
 }
 function openEv(ev){
   const isNew=!ev.id;
-  cur={...ev};if(isNew){cur.id=uid();cur.t=Date.now();if(cur.type==='fles')cur.inhoud='Moedermelk';if(cur.type==='borst')cur.kant='Links';if(cur.type==='luier')cur.soort='Plas';if(cur.type==='bad')cur.soort='Badje'}
+  cur={...ev};if(isNew){cur.id=uid();cur.t=Date.now();if(cur.type==='fles')cur.inhoud='Kunstvoeding';if(cur.type==='borst')cur.kant='Links';if(cur.type==='luier')cur.soort='Plas';if(cur.type==='bad')cur.soort='Badje'}
   if(isNew&&myName())cur.door=myName();
   cur.isNew=isNew;timeEdited=false;
   const d=new Date(cur.t);
