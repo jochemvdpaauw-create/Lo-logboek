@@ -41,6 +41,7 @@ h1{font-size:34px;line-height:1.05;margin:0;font-weight:900}
 main{padding:0 16px}
 h2{font-size:22px;margin:26px 0 10px;font-weight:900}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-12px}
+.quick .sp{grid-column:span 2}
 .quick button{border:0;border-radius:18px;padding:14px 6px 12px;background:var(--card);box-shadow:0 2px 0 var(--line);font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px}
 .quick button.sp{background:var(--plum);color:var(--bg)}
 .vtxt{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:17px}
@@ -60,7 +61,7 @@ h2{font-size:22px;margin:26px 0 10px;font-weight:900}
 .gbar b{position:absolute;top:0;bottom:0;width:3px;background:var(--plum)}
 .bars .tr{position:relative}.bars .mk{position:absolute;top:0;bottom:0;width:2px;background:var(--plum)}
 .vit b{display:block}.vit span{font-size:13px;color:var(--mut)}
-.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sum div{background:var(--card);border-radius:14px;padding:10px;text-align:center}
 .sum b{display:block;font-size:24px;line-height:1.1}
 .sum span{font-size:13px;color:var(--mut)}
@@ -336,7 +337,7 @@ function summary(list,dk){
   };
 }
 function sumHTML(s){
-  return [[(s.est?'≈':'')+s.voed,s.est?'flessen (oude app)':'voedingen'],[s.ml+' ml',s.mm?`fles: ${s.mm} moedermelk, ${s.kv} kunstvoeding`:'uit de fles'],s.estL?['≈'+s.luier,'luiers (oude app)']:[s.plas+' / '+s.poep,'plas / poep'],[s.kolf+' ml','gekolfd']]
+  return [[(s.est?'≈':'')+s.voed,s.est?'flessen (oude app)':'voedingen'],[s.ml+' ml',s.mm?`fles: ${s.mm} moedermelk, ${s.kv} kunstvoeding`:'uit de fles'],s.estL?['≈'+s.luier,'luiers (oude app)']:[s.plas+' / '+s.poep,'plas / poep']]
    .map(([b,l])=>`<div><b>${esc(b)}</b><span>${l}</span></div>`).join('');
 }
 function tlHTML(list){
@@ -443,7 +444,7 @@ function renderDay(){
     return `<p class="leg">Fles totaal t.o.v. doel (${g.day} ml, streepje)</p>`+rows.map(r=>{const d=pday(r.dk);const ok=r.s.ml>=g.day*.9;return `<div class="row"><span>${WD[d.getDay()]} ${d.getDate()}</span><div class="tr"><div class="f" style="width:${r.s.ml/mx*100}%;background:${ok?'var(--teal)':'var(--peach)'}"></div><span class="mk" style="left:${g.day/mx*100}%"></span></div><span class="v">${r.s.ml}</span></div>`}).join('')+'<p class="note">Dagen uit de oude app hebben geen ml per dag, die staan op 0.</p>'};
   const block=(lab,key,col,unit='')=>{const mx=Math.max(1,...rows.map(r=>r.s[key]));
     return `<p class="leg">${lab}</p>`+rows.map(r=>{const d=pday(r.dk);return `<div class="row"><span>${WD[d.getDay()]} ${d.getDate()}</span><div class="tr"><div class="f" style="width:${r.s[key]/mx*100}%;background:${col}"></div></div><span class="v">${(key==='voed'&&r.s.est)||(key==='luier'&&r.s.estL)?'≈':''}${r.s[key]}${unit}</span></div>`}).join('')};
-  $('week').innerHTML=block('Voedingen per dag','voed','var(--pink)')+fleswk()+block('Kunstvoeding','kv','var(--peach)',' ml')+block('Gekolfd per dag','kolf','var(--teal)',' ml')+block('Luiers per dag','luier','var(--yel)');
+  $('week').innerHTML=block('Voedingen per dag','voed','var(--pink)')+fleswk()+block('Kunstvoeding','kv','var(--peach)',' ml')+block('Luiers per dag','luier','var(--yel)');
 }
 function renderImp(){
   if(!imports.length)return;
@@ -526,7 +527,7 @@ let setDirty=false;
 function fillSettings(){if(setDirty)return;$('sBirth').value=S.geboorte||'';$('sDue').value=S.uitgerekend||'';$('sBW').value=S.geboortegewicht??'';$('sBL').value=S.geboortelengte??'';$('sVD').value=S.vitD??'';$('sVK').value=S.vitK??'';$('sRW').value=S.rekengewicht??'';$('sMK').value=S.mlPerKg??''}
 
 /* ---------- quick buttons ---------- */
-$('quick').innerHTML=['fles','kolf','luier','bad','noot'].map(t=>`<button type="button" data-q="${t}"><svg viewBox="0 0 24 24" style="color:${T[t].c}">${ICON[t]}</svg>${T[t].l}</button>`).join('');
+$('quick').innerHTML=['fles','luier','bad','noot'].map(t=>`<button type="button" data-q="${t}"><svg viewBox="0 0 24 24" style="color:${T[t].c}">${ICON[t]}</svg>${T[t].l}</button>`).join('');
 $('quick').insertAdjacentHTML('beforeend',`<button type="button" class="sp" id="spBtn"><svg viewBox="0 0 24 24">${ICON.spraak}</svg>Inspreken</button>`);
 $('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)openEv({type:b.dataset.q})});
 $('spBtn').addEventListener('click',e=>{e.stopPropagation();openVoice()});
@@ -547,7 +548,7 @@ function localParse(txt){
       const both=/kunst/.test(p)&&/moedermelk/.test(p);
       if(both){const nums=[...p.matchAll(/(\d+)\s*(?:ml|milliliter|cc)?\s*(kunst\w*|moedermelk)/g)];for(const n of nums)out.push({...base,type:'fles',ml:+n[1],inhoud:/kunst/.test(n[2])?'Kunstvoeding':'Moedermelk'})}
       if(!out.some(o=>o.type==='fles'&&o.t===base.t))out.push({...base,type:'fles',...(ml?{ml:+ml}:{}),inhoud:/moedermelk|afgekolfd/.test(p)?'Moedermelk':'Kunstvoeding'})}
-    else if(/kolf|gekolfd/.test(p)){out.push({...base,type:'kolf',...(ml?{ml:+ml}:{})})}
+    else if(false){}
     if(/luier|verschoon|plas|poep/.test(p)){const pl=/plas|nat/.test(p),po=/poep|vies/.test(p);out.push({...base,type:'luier',soort:pl&&po?'Plas + poep':po?'Poep':'Plas',...(/klein/.test(p)?{maat:'Klein'}:/groot|veel/.test(p)?{maat:'Groot'}:/medium|gemiddeld/.test(p)?{maat:'Medium'}:{})})}
     if(/vitamine d|vitamine k|vitamines|druppels/.test(p)){if(/vitamine d|vitamines|beide/.test(p))out.push({...base,type:'vitD',dr:S.vitD});if(/vitamine k|vitamines|beide|en k/.test(p))out.push({...base,type:'vitK',dr:S.vitK})}
     if(/bad|douche/.test(p)){out.push({...base,type:'bad',soort:/douche/.test(p)?'Douche':/emmer/.test(p)?'Emmerbad':'Badje'});continue}
