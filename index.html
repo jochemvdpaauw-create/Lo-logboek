@@ -326,8 +326,8 @@ function summary(list,dk){
   return{
     voed:[...c('borst'),...c('fles')].map(e=>e.t).sort((x,y)=>x-y).filter((t,i,a)=>i===0||t-a[i-1]>20*60000).length,
     ml:c('fles').reduce((s,e)=>s+(+e.ml||0),0),
-    mm:c('fles').filter(e=>e.inhoud!=='Kunstvoeding').reduce((s,e)=>s+(+e.ml||0),0),
-    kv:c('fles').filter(e=>e.inhoud==='Kunstvoeding').reduce((s,e)=>s+(+e.ml||0),0),
+    mm:c('fles').filter(e=>e.inhoud==='Moedermelk').reduce((s,e)=>s+(+e.ml||0),0),
+    kv:c('fles').filter(e=>e.inhoud!=='Moedermelk').reduce((s,e)=>s+(+e.ml||0),0),
     kolf:c('kolf').reduce((s,e)=>s+kolfMl(e),0),
     plas:lu.filter(e=>/Plas/.test(e.soort||'')).length,
     poep:lu.filter(e=>/oep/.test(e.soort||'')).length,
@@ -547,7 +547,7 @@ function localParse(txt){
     if(/kunstvoeding|kunstmelk|fles|flesje|gedronken|drinken/.test(p)&&!/kolf/.test(p)){
       const both=/kunst/.test(p)&&/moedermelk/.test(p);
       if(both){const nums=[...p.matchAll(/(\d+)\s*(?:ml|milliliter|cc)?\s*(kunst\w*|moedermelk)/g)];for(const n of nums)out.push({...base,type:'fles',ml:+n[1],inhoud:/kunst/.test(n[2])?'Kunstvoeding':'Moedermelk'})}
-      if(!out.some(o=>o.type==='fles'&&o.t===base.t))out.push({...base,type:'fles',...(ml?{ml:+ml}:{}),inhoud:/moedermelk|afgekolfd/.test(p)?'Moedermelk':'Kunstvoeding'})}
+      if(!out.some(o=>o.type==='fles'&&o.t===base.t))out.push({...base,type:'fles',...(ml?{ml:+ml}:{}),inhoud:'Kunstvoeding'})}
     else if(false){}
     if(/luier|verschoon|plas|poep/.test(p)){const pl=/plas|nat/.test(p),po=/poep|vies/.test(p);out.push({...base,type:'luier',soort:pl&&po?'Plas + poep':po?'Poep':'Plas',...(/klein/.test(p)?{maat:'Klein'}:/groot|veel/.test(p)?{maat:'Groot'}:/medium|gemiddeld/.test(p)?{maat:'Medium'}:{})})}
     if(/vitamine d|vitamine k|vitamines|druppels/.test(p)){if(/vitamine d|vitamines|beide/.test(p))out.push({...base,type:'vitD',dr:S.vitD});if(/vitamine k|vitamines|beide|en k/.test(p))out.push({...base,type:'vitK',dr:S.vitK})}
@@ -756,12 +756,19 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll(
 
 /* ---------- data ---------- */
 function banner(t){$('banner').textContent=t;$('banner').classList.toggle('on',!!t)}
+// Sinds 21-12-2026 geen moedermelk meer: flessen vanaf dan zijn altijd kunstvoeding.
+const KV_VANAF=Date.parse('2026-12-21T19:45:00Z');
+function fixKv(key,m){
+  if(!canWrite)return;
+  for(const e of m.ev.values())if(e.type==='fles'&&e.t>=KV_VANAF&&e.inhoud!=='Kunstvoeding')
+    db.doc(`months/${key}/events/${e.id}`).update({inhoud:'Kunstvoeding',inhoudWas:e.inhoud||null}).catch(()=>{});
+}
 function ensureMonth(key){
   if(!db||months[key])return;
   const m=months[key]={ev:new Map(),ready:false};
   db.collection(`months/${key}/events`).onSnapshot(snap=>{
     m.ev=new Map(snap.docs.map(d=>[d.id,{...d.data(),id:d.id}]));
-    if(!snap.metadata.fromCache){m.ready=true;clearTimeout(loadT);if(canWrite)banner('')}
+    if(!snap.metadata.fromCache){m.ready=true;clearTimeout(loadT);if(canWrite)banner('');fixKv(key,m)}
     resolveNames();renderAll();
   },err=>{clearTimeout(loadT);banner(err?.code==='permission-denied'?"Dit account heeft geen toegang tot de gegevens van Lo.":'De gegevens zijn niet bereikbaar. Probeer het later opnieuw.')});
 }
